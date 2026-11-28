@@ -5,7 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 Drone
-- While the drone sounds, the tuner judges a note against it: thirds and sixths are in tune at their just place (a major third 14 cents and a major sixth 16 cents below equal temperament, a minor third 16 cents and a minor sixth 14 cents above), fourths and fifths at their pure place (2 cents off). Seconds, sevenths and the tritone, which have no beatless place against a drone, keep equal temperament, and so does everything when no drone sounds. The tuner shows "Just" at its top left while the drone sounds. Cost: an equal-tempered third or sixth over the drone, green before, now reads 14–16 cents off
+- While the drone sounds, the tuner judges a note against it: thirds and sixths are in tune at their just place (a major third 14 cents and a major sixth 16 cents below equal temperament, a minor third 16 cents and a minor sixth 14 cents above), fourths and fifths at their pure place (2 cents off). Seconds, sevenths and the tritone, which have no beatless place against a drone, keep equal temperament, and so does everything when no drone sounds. While the drone sounds the tuner shows "Just" at its top left (Korean 순정률, Spanish Justa, Japanese 純正律, Chinese 纯律 / 純律), and the screen reader adds "just intonation" to the note it reads. Cost: an equal-tempered third or sixth over the drone, green before, now reads 14–16 cents off
 
 ## [2.11.1] - 2026-11-29
 The line under Keep recordings in Korean Settings now reads as a full sentence. Everything else is tooling: quicker local checks, no CI run for pushes that only change docs, and tidier tools and docs. Otherwise the app works as in 2.11.0.

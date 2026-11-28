@@ -185,7 +185,8 @@ function renderNote(midi: number, readCents: number, inTune: boolean, hz: number
   setText('tuner-enharmonic', secondary)
   setText('tuner-cents', (readCents > 0 ? '+' : readCents < 0 ? '−' : '') + Math.abs(readCents) + ' ¢') // 빼기는 U+2212 — 하이픈은 + 보다 짧고 높아 「−8」 과 「+12」 의 부호 모양이 달랐다
   setHz(fmtHz(calmHz(hz, cents, readCents))) // Hz 도 숫자와 같은 값 — 숫자가 바뀔 때만 같이 바뀐다
-  announce(`${name}${octaveOf(midi)} ${readCents > 0 ? '+' : ''}${readCents}${inTune ? ' ' + t('tuner.srInTune') : ''}`, `${name}${octaveOf(midi)}|${inTune}`)
+  const just = droneStore.get().pitchClass === null ? '' : t('tuner.srJust') // 드론 위에서는 맞음의 기준이 순정률이라는 것도 같이 읽는다 — 화면의 왼쪽 위 표시는 aria-hidden 이라 줄이지 않은 말로
+  announce(`${name}${octaveOf(midi)} ${readCents > 0 ? '+' : ''}${readCents}${inTune ? ' ' + t('tuner.srInTune') : ''}${just ? ', ' + just : ''}`, `${name}${octaveOf(midi)}|${inTune}|${just}`)
 }
 
 /** 시작 버튼. 카드 어디를 눌러도 onTap. sub 는 버튼 아래 한 줄 안내(없으면 비움). onTap 이 true 면 거둔다 */

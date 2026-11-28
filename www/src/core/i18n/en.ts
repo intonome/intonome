@@ -58,6 +58,7 @@ export const EN: Record<TKey, string> = {
   'tuner.refLbl': 'A =',
   'tuner.srInTune': 'in tune',
   'tuner.just': 'Just',
+  'tuner.srJust': 'just intonation',
   'tuner.refAria': 'Reference A (hertz)',
   'tuner.startSub': 'We’ll ask to use the mic',
 

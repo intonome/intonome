@@ -1747,7 +1747,7 @@ await scenario('drone: pick → red note and "just" on the tuner, tap stops; DRO
   await p.click('#drone-pop .drone-note-btn[data-pc="2"]'); await sleep(p, 250)
   assert.deepEqual(await st(), { label: '레', on: true, pop: false, a: false }, '레가 울리고 창은 닫힌다')
   const just = () => p.evaluate(() => document.getElementById('tuner-just').textContent)
-  assert.equal(await just(), '순정', '드론이 울리는 동안 튜너에 순정 표시')
+  assert.equal(await just(), '순정률', '드론이 울리는 동안 튜너에 순정률 표시')
   await p.click('#drone-btn'); await sleep(p, 250)
   assert.deepEqual(await st(), { label: 'DRONE', on: false, pop: false, a: false }, '켜진 채 누르면 끈다 (창을 열지 않는다)')
   assert.equal(await just(), '', '끄면 표시도 사라진다')

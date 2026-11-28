@@ -56,7 +56,8 @@ export const JA: Record<TKey, string> = {
   'tuner.playAAria': '基準音 A を鳴らす',
   'tuner.refLbl': 'A =',
   'tuner.srInTune': '合っています',
-  'tuner.just': '純正',
+  'tuner.just': '純正律',
+  'tuner.srJust': '純正律',
   'tuner.refAria': '基準音 A (ヘルツ)',
   'tuner.startSub': 'マイクの使用許可を確認します',
 

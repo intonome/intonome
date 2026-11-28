@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [2.11.1] - 2026-11-29
+The line under Keep recordings in Korean Settings now reads as a full sentence. Everything else is tooling: quicker local checks, no CI run for pushes that only change docs, and tidier tools and docs. Otherwise the app works as in 2.11.0.
+
 Settings
 - Korean: the line under Keep recordings is a full sentence that holds whichever option is picked ("녹음을 30일 뒤 자동으로 지울지 정해요"). It used to end on the option name '영구' alone
 

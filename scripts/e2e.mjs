@@ -1737,7 +1737,7 @@ await scenario('timer in the header: shows while timing, fill = played ÷ elapse
     await c.close()
   }
 })
-await scenario('drone: pick → red note, tap stops; DRONE again closes the picker; Play A and the drone turn each other off; outside tap only closes', 'violin_A4.wav', async p => {
+await scenario('drone: pick → red note and "just" on the tuner, tap stops; DRONE again closes the picker; Play A and the drone turn each other off; outside tap only closes', 'violin_A4.wav', async p => {
   await p.goto(URL_); await waitNote(p, t => t.note === '라')
   const st = () => p.evaluate(() => ({ label: document.getElementById('drone-btn').textContent, on: document.getElementById('drone-btn').classList.contains('on'), pop: document.getElementById('drone-pop').classList.contains('open'), a: document.getElementById('ref-a-btn').classList.contains('on') }))
   assert.deepEqual(await st(), { label: 'DRONE', on: false, pop: false, a: false })
@@ -1746,8 +1746,11 @@ await scenario('drone: pick → red note, tap stops; DRONE again closes the pick
   await p.click('#drone-btn'); await sleep(p, 250)
   await p.click('#drone-pop .drone-note-btn[data-pc="2"]'); await sleep(p, 250)
   assert.deepEqual(await st(), { label: '레', on: true, pop: false, a: false }, '레가 울리고 창은 닫힌다')
+  const just = () => p.evaluate(() => document.getElementById('tuner-just').textContent)
+  assert.equal(await just(), '순정', '드론이 울리는 동안 튜너에 순정 표시')
   await p.click('#drone-btn'); await sleep(p, 250)
   assert.deepEqual(await st(), { label: 'DRONE', on: false, pop: false, a: false }, '켜진 채 누르면 끈다 (창을 열지 않는다)')
+  assert.equal(await just(), '', '끄면 표시도 사라진다')
   await p.click('#drone-btn'); await p.click('#drone-pop .drone-note-btn[data-pc="7"]'); await sleep(p, 250)
   await p.click('#ref-a-btn'); await sleep(p, 200)
   assert.deepEqual(await st(), { label: 'DRONE', on: false, pop: false, a: true }, 'A 듣기를 켜면 드론은 꺼진다')

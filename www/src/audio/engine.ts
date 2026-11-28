@@ -2,7 +2,7 @@
  * 오디오 엔진 — 단일 AudioContext(앱 수명 동안 유지)와 마이크 캡처 파이프라인의 생명주기.
  * 마이크 파이프라인: 마이크 → AudioWorklet(capture) → MessagePort → Worker(analysis) → tunerStore
  */
-import { tunerStore, settingsStore } from '../state/index.ts'
+import { tunerStore, settingsStore, droneStore } from '../state/index.ts'
 import { isNative } from '../platform/index.ts'
 import { t as tr } from '../core/i18n/index.ts'
 import { notice } from '../core/notice.ts'
@@ -87,7 +87,7 @@ export const micOpen = (): boolean => !!A.micStream
 /** 설정 → 분석기 설정 (평활 계수는 43 Hz 프레임 기준) */
 function analyzerSettings(): AnalyzerSettings {
   const s = settingsStore.get()
-  return { rmsMin: s.rmsMin, smoothing: s.smoothing, refHz: s.refHz, tolCents: s.tolCents }
+  return { rmsMin: s.rmsMin, smoothing: s.smoothing, refHz: s.refHz, tolCents: s.tolCents, justRoot: droneStore.get().pitchClass ?? -1 }
 }
 function sendToWorker(m: WorkerIn, transfer?: Transferable[]): void { A.worker?.postMessage(m, transfer ?? []) }
 
@@ -200,3 +200,4 @@ export function muteAnalysis(fromT: number, untilT: number, at: number): void { 
 // 이어폰을 꽂거나 빼면 앱 음(드론 · A 듣기)이 마이크에 들리는지 워커가 다시 잰다. 이 알림이 없는 기기에서도 워커가 소리로 알아본다
 if (typeof navigator !== 'undefined') navigator.mediaDevices?.addEventListener?.('devicechange', () => { if (A.worker && toneForAnalysis !== null) sendToWorker({ type: 'toneRecheck' }) })
 settingsStore.select(s => `${s.rmsMin}|${s.smoothing}|${s.refHz}|${s.tolCents}`, () => { if (A.worker) sendToWorker({ type: 'settings', settings: analyzerSettings() }) }) // 무관한 설정 변경마다 워커에 보내지 않는다
+droneStore.select(s => s.pitchClass, () => { if (A.worker) sendToWorker({ type: 'settings', settings: analyzerSettings() }) }) // 드론 위에서는 맞음 자리가 순정(core/pitch/just.ts)

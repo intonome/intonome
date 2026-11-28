@@ -7,7 +7,7 @@ import { octaveOf, noteLabel } from '../core/note.ts'
 import { calmHz, fmtHz } from '../core/hzReadout.ts'
 import { histLenFor, rowsShown } from '../core/hist.ts'
 import { buildSegments, keepInTrace } from '../core/trace.ts'
-import { CFG, settingsStore, tunerStore } from '../state/index.ts'
+import { CFG, settingsStore, tunerStore, droneStore } from '../state/index.ts'
 import { q } from './dom.ts'
 import { t, getLang, type TKey } from '../core/i18n/index.ts'
 import { onLangChange } from './lang.ts'
@@ -207,8 +207,11 @@ export function hideTapHint(): void {
   if (tapHandler) { card.removeEventListener('click', tapHandler); tapHandler = null }
   card.classList.remove('tap-hint')
 }
+/** 드론이 울리는 동안 맞음 자리가 순정이라는 표시(core/pitch/just.ts) — 평균율로 맞던 3 · 6도가 '틀림' 으로 보여도 고장이 아니라는 것 */
+const renderJust = (): void => setText('tuner-just', droneStore.get().pitchClass === null ? '' : t('tuner.just'))
 export function mountTuner(): void {
   readTokens()
+  droneStore.select(s => s.pitchClass, renderJust, { immediate: true }); onLangChange(renderJust)
   // 언어가 바뀌면: 빈 상태 문구·시작 버튼 부제. 음이 떠 있으면 다음 프레임이 새 이름으로 그린다
   onLangChange(() => {
     announce('') // 옛 언어의 읽기 글이 남지 않게

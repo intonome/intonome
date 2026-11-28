@@ -490,3 +490,55 @@ describe('right after a note change the number reads the new note, not a mix wit
     expect(Math.abs(F[i0]!.readCents - 30)).toBeLessThanOrEqual(20)
   })
 })
+
+describe('over a drone, thirds and sixths are in tune at their just place', () => {
+  const D4 = 440 * 2 ** (-7 / 12) // 드론 레(기준음 440)
+  const hold = (justRoot: number, hz: number, frames = DEFAULT_TRACKER.coldAcquireFrames + 12) => {
+    const a = createAnalyzer({ sampleRate: sr, windowSize: N }); a.setSettings({ refHz: 440, tolCents: 10, rmsMin: .008, justRoot })
+    let f = a.process(tone(hz)); for (let i = 0; i < frames; i++) f = a.process(tone(hz)); return { a, f }
+  }
+  test('F♯4 a just major third above D reads 0 and green with the drone, −14 without it', () => {
+    const just = D4 * 5 / 4
+    const on = hold(2, just).f; expect(on.midi).toBe(66); expect(Math.abs(on.readCents)).toBeLessThanOrEqual(1); expect(on.inTune).toBe(true); expect(Math.abs(on.cents)).toBeLessThan(2)
+    const off = hold(-1, just).f; expect(off.midi).toBe(66); expect(off.readCents).toBe(-14); expect(off.inTune).toBe(false)
+  })
+  test('the equal-tempered F♯4 reads +14 over the drone — it beats against the D', () => {
+    const f = hold(2, 440 * 2 ** (-3 / 12)).f
+    expect(f.midi).toBe(66); expect(f.readCents).toBe(14); expect(f.inTune).toBe(false)
+  })
+  test('a minor sixth and a fifth too; the leading tone keeps equal temperament', () => {
+    expect(hold(2, D4 * 8 / 5).f.readCents).toBe(0) // 시♭4
+    expect(hold(2, D4 * 3 / 2).f.readCents).toBe(0) // 라4
+    expect(hold(2, 440 * 2 ** (4 / 12)).f.readCents).toBe(0) // 도♯5 (평균율) = 0, 순정 장7 이면 −12 가 됐을 자리
+  })
+  test('the Hz shown is the real frequency either way', () => {
+    const just = D4 * 5 / 4, f = hold(2, just).f
+    expect(Math.abs(1200 * Math.log2(f.hz / just))).toBeLessThan(3)
+  })
+  test('starting the drone while the note sounds moves the number at once, not over the averaging window', () => {
+    const { a } = hold(-1, 440 * 2 ** (-3 / 12)) // 평균율 파♯4 = 0
+    a.setSettings({ justRoot: 2 })
+    const f = a.process(tone(440 * 2 ** (-3 / 12))); expect(f.readCents).toBe(14)
+    a.setSettings({ justRoot: -1 })
+    expect(a.process(tone(440 * 2 ** (-3 / 12))).readCents).toBe(0)
+  })
+  test('changing the drone note while the note sounds: a just F♯4 over D reads 0, over E (a second) it reads its equal-tempered −14 at once', () => {
+    const { a } = hold(2, D4 * 5 / 4)
+    a.setSettings({ justRoot: 4 })
+    expect(a.process(tone(D4 * 5 / 4)).readCents).toBe(-14)
+  })
+  test('the A = drum and the drone changed in one go move the number once', () => {
+    const { a } = hold(-1, 440 * 2 ** (-3 / 12)) // 평균율 파♯4 = 0
+    a.setSettings({ refHz: 440 * 2 ** (-10 / 1200), justRoot: 2 }) // 기준음 10 ¢ 낮춤 → +10, 드론 레 → 장3 자리에서 +13.7 더
+    expect(Math.abs(a.process(tone(440 * 2 ** (-3 / 12))).readCents - 23.7)).toBeLessThanOrEqual(1)
+  })
+  test('a note below the drone: A3 a pure fourth under D4 reads 0', () => {
+    expect(hold(2, D4 * 3 / 4).f.readCents).toBe(0)
+  })
+  test('turning the A = drum across a note boundary over a drone keeps the number on the new note\'s just place', () => {
+    // 평균율 미4 = 0 (드론 레 위 장2 — 평균율), 기준음을 크게 내려 라벨이 파4(단3 +15.6 자리)로 넘어가면 바로 그 자리 기준
+    const e4 = 440 * 2 ** (-5 / 12), { a } = hold(2, e4)
+    a.setSettings({ refHz: 440 * 2 ** (-1 / 12) * 2 ** (10 / 1200) }) // 90 ¢ 낮춘 기준음: 소리는 그대로, 이름은 파4 −10 ¢(평균율)
+    const f = a.process(tone(e4)); expect(f.midi).toBe(65); expect(Math.abs(f.readCents - (-10 - 15.64))).toBeLessThanOrEqual(1)
+  })
+})

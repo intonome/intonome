@@ -59,6 +59,7 @@ export const KO = {
   'tuner.playAAria': '기준음 A 듣기',
   'tuner.refLbl': 'A =',
   'tuner.srInTune': '맞음',
+  'tuner.just': '순정',
   'tuner.refAria': '기준음 A (헤르츠)',
   'tuner.startSub': '마이크 사용을 물어볼게요',
 

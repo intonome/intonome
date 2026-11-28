@@ -56,6 +56,7 @@ export const ZH_HANT: Record<TKey, string> = {
   'tuner.playAAria': '播放標準音 A',
   'tuner.refLbl': 'A =',
   'tuner.srInTune': '準了',
+  'tuner.just': '純律',
   'tuner.refAria': '標準音 A（赫茲）',
   'tuner.startSub': '會詢問是否允許使用麥克風',
 

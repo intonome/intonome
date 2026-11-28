@@ -56,6 +56,7 @@ export const ZH: Record<TKey, string> = {
   'tuner.playAAria': '播放标准音 A',
   'tuner.refLbl': 'A =',
   'tuner.srInTune': '准了',
+  'tuner.just': '纯律',
   'tuner.refAria': '标准音 A（赫兹）',
   'tuner.startSub': '会请求使用麦克风',
 

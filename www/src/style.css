@@ -184,8 +184,9 @@ button{font-family:inherit;color:inherit;-webkit-user-select:none;user-select:no
 #tuner-acc.tune{color:var(--ok);}
 #tuner-oct{position:absolute;bottom:4px;left:calc(100% + 12px);font-family:'DM Mono',monospace;font-size:var(--fs-xl);color:var(--tuner-text-2);white-space:nowrap;}
 #tuner-right{position:absolute;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;padding:2px 0;}
-/* Hz 는 ¢ 의 거울 자리. 값은 6칸 고정폭(core/hzReadout)이라 white-space:pre 로 앞 공백을 살린다 */
-#tuner-left{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:2px 0;pointer-events:none;}
+/* Hz 는 ¢ 의 거울 자리, 드론 위의 '순정' 은 보조 음이름의 거울 자리. 값은 6칸 고정폭(core/hzReadout)이라 white-space:pre 로 앞 공백을 살린다 */
+#tuner-left{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:2px 0;pointer-events:none;}
+#tuner-just{font-family:'DM Mono',monospace;font-size:var(--fs-base);color:var(--tuner-text-3);white-space:nowrap;}
 #tuner-hz{font-family:'DM Mono',monospace;font-size:var(--fs-lg);color:var(--tuner-text-1);font-weight:var(--fw-md);white-space:pre;font-variant-numeric:tabular-nums;}
 #tuner-enharmonic{font-family:'DM Mono',monospace;font-size:var(--fs-base);color:var(--tuner-text-3);white-space:nowrap;}
 #tuner-cents{font-family:'DM Mono',monospace;font-size:var(--fs-lg);color:var(--tuner-text-1);font-weight:var(--fw-md);text-align:right;}

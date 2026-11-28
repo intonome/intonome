@@ -9,6 +9,7 @@ import { createDetector, DEFAULT_DETECTOR, type DetectorParams } from '../playin
 import { createReadout, type ReadoutParams } from './readout.ts'
 import { isClickPitch } from '../metro/clickPitch.ts'
 import { TRACE_SETTLE } from '../trace.ts'
+import { justOffset } from './just.ts'
 
 export interface AnalyzerParams {
   sampleRate: number
@@ -22,8 +23,8 @@ export interface AnalyzerParams {
   detector?: Partial<DetectorParams>
   readout?: Partial<ReadoutParams>
 }
-/** 런타임에 바뀌는 사용자 설정 */
-export interface AnalyzerSettings { rmsMin: number; smoothing: number; refHz: number; tolCents: number }
+/** 런타임에 바뀌는 사용자 설정. justRoot = 울리는 드론 음(0 = 도 … 11 = 시), 없으면 −1 — 있으면 선 · 숫자 · 초록의 0 이 순정 자리(just.ts) */
+export interface AnalyzerSettings { rmsMin: number; smoothing: number; refHz: number; tolCents: number; justRoot: number }
 
 export interface Frame {
   /** 원시 YIN 추정 (옥타브 교정 후), 없으면 -1 */
@@ -35,7 +36,7 @@ export interface Frame {
   /** 표시 주파수 (트래커 출력), 없으면 -1 */
   hz: number
   midi: number
-  /** 가장 가까운 음에서의 편차 (¢, 반올림 안 함) — 선(트레이스)용 */
+  /** 가장 가까운 음의 맞음 자리(평균율, 드론이 울리면 순정 자리)에서의 편차 (¢, 반올림 안 함) — 선(트레이스)용 */
   cents: number
   /** 사람이 읽는 cents 숫자 (정수, 차분하게 — readout.ts). 음이 없으면 0 */
   readCents: number
@@ -77,7 +78,7 @@ export function createAnalyzer(p: AnalyzerParams): Analyzer {
   const tracker = createTracker({ ...DEFAULT_TRACKER, ...p.tracker })
   const det = createDetector({ ...DEFAULT_DETECTOR, ...p.detector })
   const read = createReadout({ windowFrames: Math.max(1, Math.round(READ_S * sr / (p.hop ?? 1024))), ...DEFAULT_READOUT, ...p.readout })
-  const s: AnalyzerSettings = { rmsMin: .014, smoothing: .14, refHz: 442, tolCents: 15 }
+  const s: AnalyzerSettings = { rmsMin: .014, smoothing: .14, refHz: 442, tolCents: 15, justRoot: -1 }
   const EMPTY = (rms: number): Frame => ({ rawHz: -1, conf: 0, rms, harmonics: 0, flatness: 1, hz: -1, midi: -1, cents: 0, readCents: 0, inTune: false, playing: det.on, held: 0 })
   /** 첫 시작에는 화면이 말소리를 띄우지 않는다(트래커의 첫 시작 조건) — 감지기는 대화 음절도 연주로 보므로, 그동안은 화면에 음이 떠 있을 때만 센다 */
   const counted = (heard: boolean, t: TrackOut): boolean => heard && (t.hz > 0 || !tracker.firstStart())
@@ -87,12 +88,18 @@ export function createAnalyzer(p: AnalyzerParams): Analyzer {
     setSettings(patch) {
       // 기준음이 바뀌면 트래커·읽는 값의 상태(440 정규화 공간)를 그만큼 옮긴다 — 안 옮기면 refK 만 즉시 바뀌어 Hz 가 드럼 값을 따라가고
       // 숫자·초록이 0.3~0.9 s 늦게 맞춰졌다(2.5.7 까지)
-      const old = s.refHz
+      const old = s.refHz, oldRoot = s.justRoot
       Object.assign(s, patch)
       if (patch.refHz !== undefined && patch.refHz !== old && old > 0) {
-        const delta = 1200 * Math.log2(old / patch.refHz)
+        const delta = 1200 * Math.log2(old / patch.refHz), was = tracker.current().midi
         tracker.rebase(delta)
-        const t = tracker.current(); if (t.hz > 0) read.rebase(delta, t.midi)
+        // 라벨이 이웃 음으로 넘어가면 드론 위의 맞음 자리도 그 음의 자리로
+        const t = tracker.current(); if (t.hz > 0) read.rebase(delta + justOffset(was, oldRoot) - justOffset(t.midi, oldRoot), t.midi) // 드론이 바뀐 몫은 아래에서
+      }
+      // 드론을 켜고 끄거나 음을 바꾸면 지금 음의 맞음 자리가 옮겨 간다 — 숫자의 평균도 그만큼 옮겨 바로 새 기준으로(기준음을 바꿀 때와 같은 이유)
+      if (patch.justRoot !== undefined && patch.justRoot !== oldRoot) {
+        const t = tracker.current()
+        if (t.hz > 0) read.rebase(justOffset(t.midi, oldRoot) - justOffset(t.midi, s.justRoot), t.midi)
       }
     },
     getSettings() { return { ...s } },
@@ -141,9 +148,9 @@ export function createAnalyzer(p: AnalyzerParams): Analyzer {
   /** hzNorm 은 440 격자로 정규화된 값. 표시 주파수는 되돌리고, cents 는 정규화 공간에서 계산하면 곧 refHz 기준이다.
    * cents 는 반올림하지 않는다 — 트레이스가 1 ¢(≈ 3 px) 격자에 걸려 계단처럼 보였다. 숫자와 맞음 판정은 읽는 값(readCents)으로 */
   function fill(f: Frame, hzNorm: number, midi: number, fresh: boolean, readAs = NaN): void {
-    const ref440 = 440 * Math.pow(2, (midi - 69) / 12)
-    f.hz = hzNorm * refK(); f.midi = midi; f.cents = 1200 * Math.log2(hzNorm / ref440)
-    f.readCents = read.push(midi, Number.isNaN(readAs) ? f.cents : readAs, fresh); f.inTune = Math.abs(f.readCents) <= s.tolCents
+    const ref440 = 440 * Math.pow(2, (midi - 69) / 12), off = justOffset(midi, s.justRoot)
+    f.hz = hzNorm * refK(); f.midi = midi; f.cents = 1200 * Math.log2(hzNorm / ref440) - off
+    f.readCents = read.push(midi, Number.isNaN(readAs) ? f.cents : readAs - off, fresh); f.inTune = Math.abs(f.readCents) <= s.tolCents
   }
   /** 음이 다른 음으로 바뀐 직후 두 프레임(TRACE_SETTLE — 트래커의 중앙값에 이전 음이 섞인 프레임) 동안 숫자(와 초록)에 쓸 값: 창의 최근 절반에서 잰 cents.
    * 그 음의 반음 안이 아니면 NaN(평소 값). 중앙값은 셋 중 이전 음 쪽 값을 고르고 창의 앞 절반엔 이전 음이 남아 있어,

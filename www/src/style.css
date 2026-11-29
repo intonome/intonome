@@ -483,7 +483,7 @@ html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre
 
 /* 토스트 — 떠 있는 면 (배경에 묻히지 않게) */
 #toast-host{position:fixed;bottom:var(--toast-bottom,calc(var(--s6) + env(safe-area-inset-bottom,0px)));left:16px;right:16px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:200;pointer-events:none;} /* 양옆을 건다 — left:50% + translate 면 줄어드는 폭의 상한이 화면 절반(50vw)이라 짧은 안내도 3~4줄로 깨졌다 */
-.toast{background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 18px;font-size:var(--fs-md);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s,transform .22s;white-space:normal;text-align:center;text-wrap:pretty;box-shadow:0 6px 24px rgba(var(--shadow-rgb),.5);} /* pretty: 마지막 줄에 한 낱말 · 한 글자만 남지 않게(「꺼져요」 · 「止」) */
+.toast{background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 18px;font-size:var(--fs-md);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s,transform .22s;white-space:normal;text-align:start;text-wrap:pretty;box-shadow:0 6px 24px rgba(var(--shadow-rgb),.5);} /* pretty: 마지막 줄에 한 낱말 · 한 글자만 남지 않게(「꺼져요」 · 「止」). start: 안내는 글 폭만큼 줄어드는 상자라 한 줄이면 정렬과 상관없이 가운데에 서고, 두 줄 이상이면 왼쪽부터 읽힌다(가운데 정렬은 줄마다 시작점이 달라 줄글이 지그재그였다) */
 button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:44px;} /* 누를 수 있는 안내는 버튼(ui/toast) — 모양은 다른 안내와 같게 */
 .toast.show{opacity:1;transform:translateY(0);}
 .toast.show.actionable{pointer-events:auto;cursor:pointer;}

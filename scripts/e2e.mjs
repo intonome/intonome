@@ -2116,6 +2116,7 @@ await scenario('lifecycle: a notice that arrives while hidden is shown on return
   await p.click('#rec-hdr-btn'); await waitUntil(p, () => document.getElementById('rec-hdr-btn').classList.contains('rec-on'), 3000, 'recording on')
   await sleep(p, 1200); await p.click('#rec-hdr-btn')
   await waitToast(p, REC_SAVED_FIRST); assert.equal(await p.evaluate(() => document.querySelectorAll('.rec-item').length), 1) // 처음 저장할 때 한 번 — 얼마나 남는지 · 바꾸는 곳
+  assert.equal(await p.evaluate(() => document.querySelector('#toast .toast-act')?.textContent), '눌러서 목록 보기', '밑줄은 끝의 할 일에만')
   await p.click('#rec-hdr-btn'); await sleep(p, 1200); await p.click('#rec-hdr-btn')
   await waitToast(p, '녹음 완료 · 눌러서 목록 보기', 8000) // 둘째부터는 짧게
 })

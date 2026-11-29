@@ -14,6 +14,7 @@ First-run guide and recording
 Look
 - Windows: the tuner's note names and labels in Korean, Japanese and Chinese use the system's modern fonts (Malgun Gothic, Yu Gothic UI or Meiryo, Microsoft YaHei, Microsoft JhengHei) instead of the old fixed-width fallback that looked thin and dated. Android, iPhone and Mac look as before
 - Notices keep at least two words or characters on their last line
+- Tappable notices underline only the action at the end ("Tap to see it", "Undo") instead of the whole text; the whole notice can still be tapped
 - Android: a long press on the tuner or metronome card no longer buzzes (the web view's own long-press feedback is off; drag ticks are unchanged)
 
 ## [2.11.1] - 2026-11-29

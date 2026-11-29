@@ -88,7 +88,7 @@ User-facing scenarios. `[A]` items are automated (CI checks them every time); `[
 ## Recording
 - [A] Start/stop from the header REC (the menu only lists recordings); while recording the elapsed time replaces REC inside the button and the button keeps its size; the button stays still and only its dot pulses slowly (2 s)
 - [A] Without the mic, REC turns it on and then records
-- [A] The first recording saved on a device: the tappable "Recording saved" notice also says recordings are kept for 30 days and Forever can be chosen in Settings; later ones are the short notice. Someone who already picked Forever gets the short one (e2e for the first and the second)
+- [A] The first recording saved on a device: the tappable "Recording saved" notice also says recordings are kept for 30 days and Forever can be chosen in Settings; later ones are the short notice. Someone who already picked Forever gets the short one (e2e for the first and the second). In tappable notices only the closing action ("Tap to see it", "Undo") is underlined; the whole notice is still the button
 - [A] New recording at the top of the list, named `YYYYMMDD_HHMM`, with its length
 - [A] Newest one open, the rest behind "Show N older recordings"
 - [A] Play/pause, seek, only one plays at a time

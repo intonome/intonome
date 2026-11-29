@@ -486,7 +486,9 @@ html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre
 .toast{background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 18px;font-size:var(--fs-md);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s,transform .22s;white-space:normal;text-align:center;text-wrap:pretty;box-shadow:0 6px 24px rgba(var(--shadow-rgb),.5);} /* pretty: 마지막 줄에 한 낱말 · 한 글자만 남지 않게(「꺼져요」 · 「止」) */
 button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:44px;} /* 누를 수 있는 안내는 버튼(ui/toast) — 모양은 다른 안내와 같게 */
 .toast.show{opacity:1;transform:translateY(0);}
-.toast.show.actionable{pointer-events:auto;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.toast.show.actionable{pointer-events:auto;cursor:pointer;}
+.toast.actionable:not(:has(.toast-act)),.toast-act{text-decoration:underline;text-underline-offset:3px;}
+.toast-act{white-space:nowrap;} /* 할 일은 한 덩어리로 — 「눌러서 / 목록 보기」 처럼 끊기지 않게 */
 
 /* 편집 페이지 — 근거리·두 손. 정보 밀도 OK */
 #editor-page{position:fixed;inset:0;touch-action:pan-y;background:var(--bg);z-index:70;display:none;flex-direction:column;overflow:hidden;opacity:0;transition:opacity var(--t-std);}

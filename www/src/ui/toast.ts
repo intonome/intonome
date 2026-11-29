@@ -99,6 +99,9 @@ export function toast(msg: string, ms?: number, action?: () => void): void {
   // 시간은 toastMs(실행 취소 3.5 ~ 6 초). 2.9.3 의 '최소 7 초' 는 폰에서 너무 오래 떠 있었다
   const el = document.createElement(action ? 'button' : 'div')
   el.className = 'toast'; el.textContent = msg
+  // 누르는 안내는 끝의 할 일(' · 실행 취소', ' · 눌러서 목록 보기')에만 밑줄 — 글 전체에 그으면 두세 줄 안내가 밑줄투성이였다. 나머지는 그대로 글
+  const cut = action ? msg.lastIndexOf(' · ') : -1
+  if (cut > 0) { const act = document.createElement('span'); act.className = 'toast-act'; act.textContent = msg.slice(cut + 3); el.textContent = msg.slice(0, cut + 3); el.appendChild(act) }
   if (action) el.classList.add('actionable')
   const slot: Slot = { el, timer: setTimeout(() => drop(slot), ms), msg, actionable: !!action }
   el.onclick = action ? () => { action(); drop(slot) } : null

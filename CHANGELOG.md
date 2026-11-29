@@ -11,8 +11,10 @@ Look
 - Notices that run to two lines or more read from the left edge instead of being centred line by line; one-line notices still sit in the middle (the box shrinks to its text)
 
 Wording
-- The first drone notice says thirds and sixths over the drone are measured against just intonation (Korean 순정률 기준이에요, Japanese 純正律が基準です, Chinese 以纯律为准 / 以純律為準, Spanish se miden con la afinación justa); it used to read as if you were the one tuning them
+- The first drone notice says thirds and sixths over the drone are measured against just intonation (Korean 순정률 기준이에요, Japanese 純正律が基準です, Chinese 以纯律为准 / 以純律為準, Spanish se miden en afinación justa); it used to read as if you were the one tuning them
 - Korean: the first saved recording says recordings are deleted automatically after 30 days and can be kept for good (영구 보관) in Settings, without saying 보관 twice. A cut-off mic or an error while recording now says it saved what came before (그 전까지 저장했어요); the notice when recording storage can't open (also in Japanese) no longer says 'recording' twice; the metronome's audio-interrupted notice uses the app's spoken style (중단돼)
+
+- English, Spanish, Japanese and Chinese wording reviewed against the Korean, line by line, by one native-speaker review per language and then a Korean-bilingual check of every change (anything not clearly better was left as it was). What changed: the Keep recordings line and the first saved recording say plainly that recordings are deleted after 30 days, in every language; a setting's explanation no longer repeats the setting's name (Note names, Haptic feedback in Spanish); the same word no longer appears twice in a notice; sentences that read as an order to the player now say what the app does (Spanish guide cards, the drone line); Spanish calls the drone «bordón» everywhere, including the store listing, instead of «nota pedal», which names a harmonic pedal point; Traditional Chinese uses Taiwan wording (中斷, 準備好了, 經過時間, 保持螢幕開啟) instead of mainland words; the screen-reader labels for the tempo buttons and the A/B nudges say which way they move
 
 Settings
 - Korean: the line under Keep recordings no longer starts with the word of its title ("30일이 지나면 자동으로 지울지 정해요"); it still holds whichever option is picked

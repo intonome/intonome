@@ -130,11 +130,11 @@ const CAPTIONS = {
     ['Un afinador que<br>muestra el vibrato', 'Afinador y metrónomo para cuerdas'],
     ['Afinador y metrónomo<br>juntos', 'Mira la afinación con el metrónomo sonando'],
     ['Metrónomo a<br>tamaño completo', '2/4–6/8 · tresillos · ±5 BPM'],
-    ['Toca sobre<br>una nota pedal', 'Lee tu nota sobre la nota pedal'],
+    ['Toca sobre<br>un bordón', 'Lee tu nota sobre el bordón'],
     ['También en tema claro', 'Sin anuncios · Sin conexión'],
   ],
 }
-const TAG = { ko: '현악기 연습을 위한 튜너 · 메트로놈 · 드론 · 녹음', en: 'Tuner, metronome, drone and recorder for string players', ja: '弦楽器の練習のためのチューナー · メトロノーム · ドローン · 録音', 'zh-Hans': '为弦乐练习设计的调音器 · 节拍器 · 持续音 · 录音', 'zh-Hant': '為弦樂練習設計的調音器 · 節拍器 · 持續音 · 錄音', es: 'Afinador · metrónomo · nota pedal · grabadora para cuerdas' }
+const TAG = { ko: '현악기 연습을 위한 튜너 · 메트로놈 · 드론 · 녹음', en: 'Tuner, metronome, drone and recorder for string players', ja: '弦楽器の練習のためのチューナー · メトロノーム · ドローン · 録音', 'zh-Hans': '为弦乐练习设计的调音器 · 节拍器 · 持续音 · 录音', 'zh-Hant': '為弦樂練習設計的調音器 · 節拍器 · 持續音 · 錄音', es: 'Afinador · metrónomo · bordón · grabadora para cuerdas' }
 const REF = { ko: 442, en: 440, ja: 442, 'zh-Hans': 440, 'zh-Hant': 442, es: 442 } // 스페인·중남미 오케스트라도 442 가 흔하다 // 일본 오케스트라도 442 가 흔하다, 중국은 440
 const FONT = { ko: "'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif", en: "system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif", ja: "'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif", 'zh-Hans': "'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif", 'zh-Hant': "'Noto Sans CJK TC','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif", es: "system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif" }
 const LANGS = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es']

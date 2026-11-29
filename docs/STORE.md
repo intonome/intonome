@@ -275,7 +275,7 @@ The tuner and metronome share one screen. Practice your intonation over a drone,
 
 ```
 Afinador y metrónomo para practicar violín, viola, violonchelo y contrabajo. Sin anuncios, sin cuenta y todo funciona sin conexión.
-El afinador y el metrónomo comparten una sola pantalla. Practica tu afinación sobre una nota pedal, o grábate y escúchate al momento.
+El afinador y el metrónomo comparten una sola pantalla. Practica tu afinación sobre un bordón, o grábate y escúchate al momento.
 
 ■ Afinador
 · Desde el Mi grave del contrabajo (41 Hz) hasta lo más agudo del violín
@@ -283,7 +283,7 @@ El afinador y el metrónomo comparten una sola pantalla. Practica tu afinación 
 · Tolerancia de ±5, ±10 o ±15 cents
 · Nombres de nota Do Re Mi o C D E, con enarmónicos
 · Una línea muestra cómo se movió tu afinación en los últimos segundos
-· Sigue leyendo tu nota mientras suena la nota pedal o el La (para tocar la misma nota que la nota pedal, usa auriculares)
+· Sigue leyendo tu nota mientras suena el bordón o el La (para tocar la misma nota que el bordón, usa auriculares)
 
 ■ Metrónomo
 · 2/4 · 3/4 · 4/4 · 6/8, cuatro subdivisiones, tresillos incluidos
@@ -291,9 +291,9 @@ El afinador y el metrónomo comparten una sola pantalla. Practica tu afinación 
 · Mantiene la pantalla encendida mientras suena
 · Se silencia al grabar; los pulsos siguen en pantalla
 
-■ Oír el La y nota pedal
+■ Oír el La y bordón
 · El La en la octava de tu instrumento (A4 violín y viola, A3 violonchelo, A2 contrabajo)
-· Mantén cualquiera de las 12 notas como nota pedal y afina tus intervalos sobre ella
+· Mantén cualquiera de las 12 notas como bordón y afina tus intervalos sobre ella
 
 ■ Grabación y edición
 · Bucle A-B, zoom, marcadores
@@ -329,7 +329,7 @@ Upload in this order; the first two and a half are what a phone shows under the 
 | 1 | Tuner, A with the vibrato trace (A = 442 in the Korean, Japanese, Traditional Chinese and Spanish sets, 440 in English and Simplified Chinese) | 비브라토가 보이는 튜너 / 현악기 튜너 · 메트로놈 | Tuner that shows vibrato / Tuner & metronome for strings | ビブラートが見えるチューナー / 弦楽器のチューナー・メトロノーム | 能看见揉弦的调音器 / 弦乐调音器 · 节拍器 | 看得見揉弦的調音器 / 弦樂調音器 · 節拍器 | Un afinador que muestra el vibrato / Afinador y metrónomo para cuerdas |
 | 2 | Tuner + metronome, a steady A (no vibrato), 4/4 with eighths running | 튜너와 메트로놈을 한 화면에 / 메트로놈 켜 둔 채 음정 확인 | Tuner and metronome / Check pitch with the click running | チューナーとメトロノームを1画面に / メトロノームを鳴らしたまま音程を確認 | 调音器和节拍器在同一屏 / 开着节拍器看音准 | 調音器和節拍器在同一個畫面 / 開著節拍器看音準 | Afinador y metrónomo juntos / Mira la afinación con el metrónomo sonando |
 | 3 | Full-size metronome at 96, frozen on the downbeat | 메트로놈만 크게 / 2/4~6/8 · 셋잇단 · 템포 ±5 | Big metronome / 2/4 to 6/8 · triplets · ±5 BPM | メトロノームだけを大きく / 2/4〜6/8 · 3連符 · テンポ ±5 | 放大节拍器 / 2/4–6/8 · 三连音 · 速度 ±5 | 放大節拍器 / 2/4–6/8 · 三連音 · 速度 ±5 | Metrónomo a tamaño completo / 2/4–6/8 · tresillos · ±5 BPM |
-| 4 | Drone C on, G (the fifth) held in tune | 드론 켜 놓고 음정 잡기 / 드론이 울려도 내 음이 보여요 | Play against a drone / Your pitch, read over the drone | ドローンを鳴らして音程合わせ / ドローンを鳴らしたまま、弾いた音を読み取ります | 开着持续音练音准 / 持续音响着，也能读出你的音 | 開著持續音練音準 / 持續音響著，也看得到你的音準 | Toca sobre una nota pedal / Lee tu nota sobre la nota pedal |
+| 4 | Drone C on, G (the fifth) held in tune | 드론 켜 놓고 음정 잡기 / 드론이 울려도 내 음이 보여요 | Play against a drone / Your pitch, read over the drone | ドローンを鳴らして音程合わせ / ドローンを鳴らしたまま、弾いた音を読み取ります | 开着持续音练音准 / 持续音响着，也能读出你的音 | 開著持續音練音準 / 持續音響著，也看得到你的音準 | Toca sobre un bordón / Lee tu nota sobre el bordón |
 | 5 | Light theme | 라이트 테마도 / 광고 없음 · 오프라인 | Light theme too / No ads · Offline | ライトテーマも / 広告なし · オフライン | 也有浅色主题 / 无广告 · 离线 | 也有淺色主題 / 無廣告 · 離線 | También en tema claro / Sin anuncios · Sin conexión |
 
 Recording, editor and timer are described in the text but not pictured: list screens do not sell, and five images read in one swipe. The screenshot baselines in `test-assets/screens/baseline/` (780 × 1688) are for visual checks and do not meet the 2:1 rule.

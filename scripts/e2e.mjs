@@ -241,16 +241,21 @@ await scenario('metro: bpm +/- , clamp, drag, time sig 6/8 disables subdiv, dots
 })
 // 재생 중 박자표를 바꾸면 마디가 다시 시작되고 첫 박은 왼쪽 끝
 // 전에는 화면의 스윕 방향이 리셋되지 않아 바꾸는 순간의 방향에 따라 좌/우가 갈렸다.
-await scenario('rec: recording with the metronome on says the click is muted, and so does starting the metronome while recording', 'silence_lowfloor.wav', async p => {
+await scenario('rec: the first time the metronome is muted for a recording it says so, once per device — starting either way round', 'silence_lowfloor.wav', async p => {
   await p.goto(URL_); await sleep(p, 900)
   const toasts = () => p.evaluate(() => [...document.querySelectorAll('#toast-host .toast')].map(t => t.textContent).join(' | '))
   await p.click('#metro-play-hdr-btn'); await sleep(p, 400)
   await p.click('#rec-hdr-btn'); await sleep(p, 1200)
-  assert.ok((await toasts()).includes('녹음 시작 · 녹음에 섞이지 않게 메트로놈 소리를 껐어요'), await toasts())
-  await p.click('#metro-play-hdr-btn'); await sleep(p, 2800) // 정지, 토스트가 사라질 때까지
+  assert.ok((await toasts()).includes('녹음에 섞이지 않게 메트로놈 소리를 껐어요'), await toasts())
+  await p.click('#metro-play-hdr-btn'); await sleep(p, 4500) // 정지, 토스트가 사라질 때까지
   await p.click('#metro-play-hdr-btn'); await sleep(p, 400)
-  assert.ok((await toasts()).includes('녹음 중이라 메트로놈 소리는 꺼져 있어요'), await toasts())
+  assert.ok(!(await toasts()).includes('메트로놈'), `한 번 알았으면 다시 말하지 않는다 — ${await toasts()}`)
   await p.click('#rec-hdr-btn'); await sleep(p, 800); await p.click('#metro-play-hdr-btn'); await sleep(p, 2800)
+  // 녹음 중에 메트로놈을 켜는 쪽이 처음이어도 한 번
+  await p.evaluate(() => localStorage.removeItem('intonome.hint.metroMute'))
+  await p.click('#rec-hdr-btn'); await sleep(p, 600); await p.click('#metro-play-hdr-btn'); await sleep(p, 400)
+  assert.ok((await toasts()).includes('녹음 중이라 메트로놈 소리는 꺼져 있어요'), await toasts())
+  await p.click('#metro-play-hdr-btn'); await p.click('#rec-hdr-btn'); await sleep(p, 4500)
   // 메트로놈 없이 녹음하면 알리지 않는다 — 빨간 버튼과 흐르는 시간이 보여 준다
   await p.click('#rec-hdr-btn'); await sleep(p, 1200)
   assert.equal(await p.evaluate(() => document.getElementById('rec-hdr-btn').classList.contains('rec-on')), true, '녹음 중')
@@ -2185,7 +2190,8 @@ await scenario('lifecycle: inactivity watch closes the mic without the practice 
   await p.evaluate(() => { window.__tt.backdate(16 * 60 * 1000); window.__tt.inactivityCheck() })
   await waitUntil(p, () => !window.__tt.stats().micOpen, 3000, 'mic closed by inactivity watch')
   await waitUntil(p, () => document.getElementById('tuner-card').classList.contains('tap-hint'), 3000, '시작 버튼으로 다시 켠다')
-  assert.equal(await p.evaluate(() => document.getElementById('tuner-start-sub').textContent), '15분 동안 조용해서 마이크를 껐어요', '왜 꺼졌는지가 버튼 아래 남는다 (토스트는 2.5 s 뒤 사라진다)')
+  assert.equal(await p.evaluate(() => document.getElementById('tuner-start-sub').textContent), '15분 동안 조용해서 마이크를 껐어요', '왜 꺼졌는지가 버튼 아래 남는다 — 같은 말을 토스트로 또 하지 않는다')
+  assert.ok(!(await p.evaluate(() => document.getElementById('toast-host').textContent)).includes('마이크를 껐어요'))
 })
 await scenario('lifecycle: recording keeps the mic open past the inactivity limit (a quiet stretch in a lesson)', 'silence_lowfloor.wav', async p => {
   await p.goto(URL_); await sleep(p, 1500); assert.equal(await p.evaluate(() => window.__tt.stats().micOpen), true)

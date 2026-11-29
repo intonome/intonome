@@ -118,7 +118,7 @@ function stopInactivityWatch(): void { if (inactInt) clearInterval(inactInt); in
 // 녹음 중엔 쉬지 않는다 — 활동 기준이 '음이 표시된 프레임' 이라 선생님 설명 15 분에 녹음이 끊겼다(2.5.7 까지)
 function checkInactivity(): void {
   if (sessionStore.get().recording) { tunerStore.set({ lastActivityMs: Date.now() }); return }
-  if (Date.now() - tunerStore.get().lastActivityMs > CFG.inactiveMs) { toast(t('mic.idleOff')); closeMic(); showTapHint(tryOpenMic, 'mic.idleOffSub') }
+  if (Date.now() - tunerStore.get().lastActivityMs > CFG.inactiveMs) { closeMic(); showTapHint(tryOpenMic, 'mic.idleOffSub') } // 이유는 튜너 가운데 버튼 아래에 남는다 — 같은 말을 토스트로 또 하지 않는다
 }
 onMic('afterOpen', () => { tunerStore.set({ lastActivityMs: Date.now() }); stopInactivityWatch(); inactInt = setInterval(checkInactivity, 30 * 1000) })
 /** 잠시 놓기(규칙은 core/micLease) — 놓았으면 true. 다시 여는 동안 "켜라" 고 하지 않게 micReopening 을 세운다 */

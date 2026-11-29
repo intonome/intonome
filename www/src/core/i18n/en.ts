@@ -50,7 +50,6 @@ export const EN: Record<TKey, string> = {
   'mic.errWorkerLoad': 'The tuner couldn’t load: {e}',
   'mic.errWorkerCrash': 'The tuner stopped, so the mic was turned off. Turn it on again',
   'mic.errEnded': 'The mic was disconnected',
-  'mic.idleOff': 'No sound for 15 minutes, so the mic was turned off',
   'mic.idleOffSub': 'Quiet for 15 minutes, so the mic was turned off',
 
   'tuner.playA': 'Play A',
@@ -98,7 +97,7 @@ export const EN: Record<TKey, string> = {
   'menu.resetDone': 'Timer reset',
   'menu.rec': 'Recordings',
 
-  'rec.startedMetroSilent': 'Recording · The metronome is muted so it stays out of the recording',
+  'rec.startedMetroSilent': 'The metronome is muted so it stays out of the recording',
   'rec.done': 'Recording saved',
   'rec.doneTap': 'Recording saved · Tap to see it',
   'rec.doneTapFirst': 'Recording saved · Kept for 30 days, or choose Forever in Settings · Tap to see it',

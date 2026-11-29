@@ -49,7 +49,6 @@ export const JA: Record<TKey, string> = {
   'mic.errWorkerLoad': 'チューナーを読み込めませんでした: {e}',
   'mic.errWorkerCrash': 'チューナーが止まったためマイクをオフにしました。もう一度オンにしてください',
   'mic.errEnded': 'マイクの接続が切れました',
-  'mic.idleOff': '15分間音がなかったためマイクをオフにしました',
   'mic.idleOffSub': '15分間静かだったためマイクをオフにしました',
 
   'tuner.playA': 'A を鳴らす',
@@ -97,7 +96,7 @@ export const JA: Record<TKey, string> = {
   'menu.resetDone': 'リセットしました',
   'menu.rec': '録音',
 
-  'rec.startedMetroSilent': '録音を開始しました · 録音に混ざらないようメトロノームの音をオフにしました',
+  'rec.startedMetroSilent': '録音に混ざらないようメトロノームの音をオフにしました',
   'rec.done': '録音を保存しました',
   'rec.doneTap': '録音を保存しました · タップして一覧へ',
   'rec.doneTapFirst': '録音を保存しました · 30日間保存され、設定で「無期限」に変更できます · タップして一覧へ',

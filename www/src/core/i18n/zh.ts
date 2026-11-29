@@ -49,7 +49,6 @@ export const ZH: Record<TKey, string> = {
   'mic.errWorkerLoad': '调音器加载失败：{e}',
   'mic.errWorkerCrash': '调音器已停止，麦克风已关闭。请重新打开麦克风',
   'mic.errEnded': '麦克风连接已断开',
-  'mic.idleOff': '15 分钟没有声音，麦克风已关闭',
   'mic.idleOffSub': '已安静 15 分钟，麦克风已关闭',
 
   'tuner.playA': '播放 A',
@@ -97,7 +96,7 @@ export const ZH: Record<TKey, string> = {
   'menu.resetDone': '已重置',
   'menu.rec': '录音',
 
-  'rec.startedMetroSilent': '已开始录音 · 为了不录进节拍声，节拍器已静音',
+  'rec.startedMetroSilent': '为了不录进节拍声，节拍器已静音',
   'rec.done': '录音已保存',
   'rec.doneTap': '录音已保存 · 点按查看',
   'rec.doneTapFirst': '录音已保存 · 保留 30 天，可在设置中改为“永久” · 点按查看',

@@ -51,7 +51,6 @@ export const KO = {
   'mic.errWorkerLoad': '튜너를 불러오지 못했어요: {e}',
   'mic.errWorkerCrash': '튜너가 멈춰서 마이크를 껐어요. 다시 켜 주세요',
   'mic.errEnded': '마이크 연결이 끊겼어요',
-  'mic.idleOff': '15분 동안 소리가 없어 마이크를 껐어요',
   'mic.idleOffSub': '15분 동안 조용해서 마이크를 껐어요',
 
   // 튜너
@@ -101,7 +100,7 @@ export const KO = {
   'menu.rec': '녹음',
 
   // 녹음
-  'rec.startedMetroSilent': '녹음 시작 · 녹음에 섞이지 않게 메트로놈 소리를 껐어요',
+  'rec.startedMetroSilent': '녹음에 섞이지 않게 메트로놈 소리를 껐어요',
   'rec.done': '녹음 완료',
   'rec.doneTap': '녹음 완료 · 눌러서 목록 보기',
   'rec.doneTapFirst': '녹음 완료 · 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요 · 눌러서 목록 보기',

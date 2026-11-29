@@ -49,7 +49,6 @@ export const ES: Record<TKey, string> = {
   'mic.errWorkerLoad': 'No se pudo cargar el afinador: {e}',
   'mic.errWorkerCrash': 'El afinador se detuvo, así que se apagó el micrófono. Vuelve a activarlo',
   'mic.errEnded': 'Se desconectó el micrófono',
-  'mic.idleOff': 'Sin sonido durante 15 minutos, así que se apagó el micrófono',
   'mic.idleOffSub': 'Silencio durante 15 minutos, así que se apagó el micrófono',
 
   'tuner.playA': 'Oír el La',
@@ -97,7 +96,7 @@ export const ES: Record<TKey, string> = {
   'menu.resetDone': 'Tiempo reiniciado',
   'menu.rec': 'Grabaciones',
 
-  'rec.startedMetroSilent': 'Grabando · El metrónomo está en silencio para que no entre en la grabación',
+  'rec.startedMetroSilent': 'El metrónomo está en silencio para que no entre en la grabación',
   'rec.done': 'Grabación guardada',
   'rec.doneTap': 'Grabación guardada · Pulsa para verla',
   'rec.doneTapFirst': 'Grabación guardada · Se conserva 30 días; puedes elegir «Siempre» en Ajustes · Pulsa para verla',

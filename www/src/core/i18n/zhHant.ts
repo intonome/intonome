@@ -49,7 +49,6 @@ export const ZH_HANT: Record<TKey, string> = {
   'mic.errWorkerLoad': '調音器載入失敗：{e}',
   'mic.errWorkerCrash': '調音器已停止，麥克風已關閉。請重新開啟麥克風',
   'mic.errEnded': '麥克風連線已斷開',
-  'mic.idleOff': '15 分鐘沒有聲音，麥克風已關閉',
   'mic.idleOffSub': '已安靜 15 分鐘，麥克風已關閉',
 
   'tuner.playA': '播放 A',
@@ -97,7 +96,7 @@ export const ZH_HANT: Record<TKey, string> = {
   'menu.resetDone': '已歸零',
   'menu.rec': '錄音',
 
-  'rec.startedMetroSilent': '已開始錄音 · 為了不錄進節拍聲，節拍器已靜音',
+  'rec.startedMetroSilent': '為了不錄進節拍聲，節拍器已靜音',
   'rec.done': '錄音已儲存',
   'rec.doneTap': '錄音已儲存 · 點一下查看',
   'rec.doneTapFirst': '錄音已儲存 · 保留 30 天，可在設定中改為「永久」 · 點一下查看',

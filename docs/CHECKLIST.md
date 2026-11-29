@@ -62,7 +62,7 @@ User-facing scenarios. `[A]` items are automated (CI checks them every time); `[
 - [A] Dragging the card follows the finger: up grows a step, down shrinks a step; a short drag springs back. With reduced motion a 40 px push moves one step, up or down
 - [A] Moving the card (button or drag, up and down through all three stages) never re-creates the tuner trace's bitmap — the trace is drawn at the bottom of a screen-tall bitmap; the hidden part stays blank and the toast's position is set on the toast, not the page root. [D] On iPhone, dragging the card follows the finger without stutter, with the tuner silent and while playing
 - [A] Volume slider (card and full mode stay in sync) → saved and restored
-- [A] While recording, clicks are silent and beats stay visible; starting a recording with the metronome on says so ("녹음 시작 · 녹음에 섞이지 않게 메트로놈 소리를 껐어요"), and so does starting the metronome during a recording (e2e)
+- [A] While recording, clicks are silent and beats stay visible; the first time this happens on a device (recording with the metronome on, or starting the metronome during a recording) one notice says so ("녹음에 섞이지 않게 메트로놈 소리를 껐어요" / "녹음 중이라 메트로놈 소리는 꺼져 있어요"); never again after that (e2e)
 - [A] Timing: the worklet renders 120 bpm with ≤1-sample jitter over 20 s (OfflineAudioContext e2e)
 - [A] Changing BPM while playing takes effect on the next tick without restarting
 - [A] Full mode fits every tested screen size without scrolling; dial text keeps its rendered size
@@ -118,7 +118,7 @@ User-facing scenarios. `[A]` items are automated (CI checks them every time); `[
 - [A] At a first start (as for the tuner above) playing time counts only while a note is on the screen: talk near an idle tuner that the screen keeps blank adds none, a note counts from when it shows, and after a played note the same talk shows and counts as before (unit tests)
 - [A] Header timer: shown only while the timer runs or holds time; played inside the bar, elapsed outside, both the same size and color (text on the fill at least 4.5:1), fill = played ÷ elapsed; tap opens the menu; reset hides it; inner time 12 px down to 338 px (iPhone mini, 360 px Android, Fold cover about 344 px), hidden below that; 105:10 / 185:40 fit and never touch DRONE
 - [A] Reset shows an undo toast that restores the counts and running state
-- [A] 15 minutes without sound → mic turns off with a toast
+- [A] 15 minutes without sound → mic turns off; the reason stays under the start button in the tuner (no toast saying the same)
 
 ## Robustness
 - [A] Offline: the service worker precache lets the tuner run after a reload without network; fonts are self-hosted

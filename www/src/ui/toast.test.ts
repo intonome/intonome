@@ -29,7 +29,7 @@ describe('toastMs — on screen as long as it takes to read', () => {
     expect(toastMs('Saved', false)).toBe(2000)
   })
   test('longer text stays longer; Korean, Japanese and Chinese count more per character', () => {
-    const ko = toastMs('녹음 시작 · 녹음에 섞이지 않게 메트로놈 소리를 껐어요', false)
+    const ko = toastMs('녹음에 섞이지 않게 메트로놈 소리를 껐어요', false)
     expect(ko).toBeGreaterThan(3000); expect(ko).toBeLessThan(5000)
     expect(toastMs('가나다라마바사아자차', false)).toBeGreaterThan(toastMs('abcdefghij', false))
   })

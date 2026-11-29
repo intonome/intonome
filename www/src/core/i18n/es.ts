@@ -25,7 +25,7 @@ export const ES: Record<TKey, string> = {
   'hdr.drone': 'DRONE',
   'drone.pick': 'Elegir una nota pedal',
   'drone.stop': 'Detener la nota pedal {note}',
-  'drone.hint': 'La nota sigue sonando. Pulsa otra vez el botón DRONE de arriba para pararla',
+  'drone.hint': 'La nota sigue sonando. Sobre el bordón, las terceras y sextas siguen la afinación justa. Pulsa otra vez el botón {note} de arriba para pararla',
 
   'mic.titleOff': 'Activa el micrófono',
   'mic.titleBlocked': 'El micrófono está bloqueado',

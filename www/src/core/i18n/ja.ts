@@ -25,7 +25,7 @@ export const JA: Record<TKey, string> = {
   'hdr.drone': 'DRONE',
   'drone.pick': 'ドローンの音を選ぶ',
   'drone.stop': 'ドローン {note} を止める',
-  'drone.hint': '選んだ音が鳴り続けます。上の DRONE ボタンをもう一度タップすると止まります',
+  'drone.hint': '選んだ音が鳴り続けます。ドローンとの3度\u2060・\u20606度は純正律で合わせます。上の「{note}」ボタンをもう一度タップすると止まります',
 
   'mic.titleOff': 'マイクをオンにしてください',
   'mic.titleBlocked': 'マイクがブロックされています',

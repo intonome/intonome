@@ -26,7 +26,7 @@ export const EN: Record<TKey, string> = {
   'hdr.drone': 'DRONE',
   'drone.pick': 'Choose a drone note',
   'drone.stop': 'Stop the {note} drone',
-  'drone.hint': 'The note keeps sounding. Tap the DRONE button at the top to stop it',
+  'drone.hint': 'The note keeps sounding. Thirds and sixths over the drone use just intonation. Tap the {note} button at the top to stop it',
 
   'mic.titleOff': 'Turn on the mic',
   'mic.titleBlocked': 'The mic is blocked',

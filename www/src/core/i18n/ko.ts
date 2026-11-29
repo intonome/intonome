@@ -26,7 +26,7 @@ export const KO = {
   'hdr.drone': 'DRONE',
   'drone.pick': '드론 음 고르기',
   'drone.stop': '드론 {note} 끄기',
-  'drone.hint': '고른 음이 계속 울려요. 위쪽 DRONE 버튼을 다시 누르면 꺼져요',
+  'drone.hint': "고른 음이 계속 울려요. 드론 위의 3도 · 6도는 순정률로 맞춰요. 위쪽 '{note}' 버튼을 다시 누르면 꺼져요",
 
   // 마이크 안내
   'mic.titleOff': '마이크를 켜 주세요',

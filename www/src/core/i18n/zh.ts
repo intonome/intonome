@@ -25,7 +25,7 @@ export const ZH: Record<TKey, string> = {
   'hdr.drone': 'DRONE',
   'drone.pick': '选择持续音',
   'drone.stop': '停止持续音 {note}',
-  'drone.hint': '所选的音会一直响。再点按上方的 DRONE 按钮即可停止',
+  'drone.hint': '所选的音会一直响。与持续音构成的三\u2060度、六\u2060度按纯律校准。再点按上方的“{note}”按钮即可停止',
 
   'mic.titleOff': '请打开麦克风',
   'mic.titleBlocked': '麦克风已被禁止',

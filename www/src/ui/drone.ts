@@ -10,7 +10,7 @@ import { getLang, t } from '../core/i18n/index.ts'
 import { onLangChange } from './lang.ts'
 import { toast } from './toast.ts'
 
-const HINT_KEY = 'intonome.hint.drone' // 창을 처음 열 때 한 번만 안내
+const HINT_KEY = 'intonome.hint.droneJust' // 처음 드론을 울릴 때 한 번만 안내 — 순정률 문장이 들어가며 키를 바꿔, 옛 안내('intonome.hint.drone')를 본 사람도 한 번 본다
 
 const noteName = (pc: number): string => droneName(pc, settingsStore.get().noteNames, getLang()) // 영어·중국어는 C D E, 검은 건반은 C♯ E♭ F♯ A♭ B♭
 
@@ -23,9 +23,12 @@ function openPop(): void {
   pop.style.top = `${hdr.bottom + 4}px`; pop.style.left = `${card.left}px`; pop.style.right = `${window.innerWidth - card.right}px`
   pop.classList.add('open'); q('drone-pop-bg').classList.add('open'); q('drone-btn').setAttribute('aria-expanded', 'true')
   requestAnimationFrame(() => qsa<HTMLElement>('.drone-note-btn')[0]?.focus({ preventScroll: true })) // 창 안으로 포커스 — 화면 읽기가 음 버튼을 찾아 헤매지 않게
+}
+/** 처음 드론을 울릴 때 한 번: 끄는 법(그때 헤더 버튼은 고른 음이름) + 드론 위의 맞음은 순정률(core/pitch/just.ts) */
+function firstDroneHint(pc: number): void {
   let first = false
   try { if (!localStorage.getItem(HINT_KEY)) { localStorage.setItem(HINT_KEY, '1'); first = true } } catch { /* 저장이 막히면 띄우지 않는다 — 매번 뜨지 않게 */ }
-  if (first) toast(t('drone.hint'))
+  if (first) toast(t('drone.hint', { note: noteName(pc) }))
 }
 export function closeDronePop(): void {
   if (q('drone-pop').contains(document.activeElement)) q('drone-btn').focus({ preventScroll: true }) // 연 버튼으로 돌려준다
@@ -45,7 +48,7 @@ export function mountDrone(): void {
     if (droneStore.get().pitchClass !== null) { stopDrone(); return }
     if (dronePopOpen()) closeDronePop(); else openPop()
   })
-  qsa<HTMLElement>('.drone-note-btn').forEach(b => on(b, 'click', () => { startDrone(+b.dataset.pc!); closeDronePop() }))
+  qsa<HTMLElement>('.drone-note-btn').forEach(b => on(b, 'click', () => { const pc = +b.dataset.pc!; startDrone(pc); closeDronePop(); firstDroneHint(pc) }))
   // 바깥을 누르면 닫기만 한다 — 그 터치가 아래 버튼(메트로놈 등)으로 새지 않게 배경이 받는다
   on(q('drone-pop-bg'), 'pointerdown', (e: Event) => { e.preventDefault(); e.stopPropagation(); closeDronePop() })
   on(window, 'keydown', (e: KeyboardEvent) => { if (e.key === 'Escape' && dronePopOpen()) closeDronePop() })

@@ -66,6 +66,12 @@
   --tuner-ink:#111418;--tuner-ink-rgb:17,20,24;--tuner-ctl:#cfd4da;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+/* 고정폭(숫자 · 음이름)의 글꼴. DM Mono 는 라틴만 있어 한글 · 가나 · 한자는 뒤로 넘어간다 — 그냥 monospace 면 윈도 크롬이 굴림체 · MS 고딕 · 宋体 같은 옛 고정폭으로 그린다. 앞에 둔 이름은 윈도에만 있어서 안드로이드 · 아이폰 · 맥은 지금처럼 그린다 */
+:root{--mono:'DM Mono',monospace;}
+html[lang="ko"]{--mono:'DM Mono','Malgun Gothic',monospace;}
+html[lang="ja"]{--mono:'DM Mono','Yu Gothic UI','Meiryo',monospace;}
+html[lang="zh-Hans"]{--mono:'DM Mono','Microsoft YaHei',monospace;}
+html[lang="zh-Hant"]{--mono:'DM Mono','Microsoft JhengHei',monospace;}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;} /* 안드로이드 크롬: 카드를 아래로 미는 제스처가 '당겨서 새로고침' 이 되지 않게 */
 html[lang="en"],html[lang="en"] body,html[lang="ja"],html[lang="ja"] body,html[lang^="zh"],html[lang^="zh"] body,html[lang="es"],html[lang="es"] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;} /* 영어·일본어·중국어는 기기 기본 글꼴(iOS SF·Hiragino·PingFang, Android Roboto·Noto Sans CJK) — 한국어 글꼴로 그린 라틴·한자는 어색하다. 숫자는 그대로 DM Mono */
 /* 줄바꿈: 한국어는 어절 단위(띄어쓰기가 있다 — 「가/볍게」 처럼 낱말 가운데서 끊기지 않게), 일본어·중국어는 글자 단위(기본값 — 띄어쓰기가 없어 keep-all 이면 줄을 못 바꿔 카드 밖으로 넘쳤다). 아주 긴 낱말(주소)은 어디서든 */
@@ -125,11 +131,11 @@ button{font-family:inherit;color:inherit;-webkit-user-select:none;user-select:no
 #hdr-timer[hidden]{display:none;}
 #hdr-timer .ht-bar{position:relative;flex:1;min-width:0;height:22px;display:flex;align-items:center;border:1px solid var(--line-ctl);border-radius:var(--r-sm);overflow:hidden;}
 #hdr-timer .ht-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--line-ctl);opacity:.35;transition:width .4s var(--ease);} /* 무채색: 초록 = 음정 맞음, 빨강 = 켜짐 · 녹음 과 겹치지 않게. .35: 채움 위 글자(--text-2)가 4.5:1 이상(라이트 4.9 · 다크 4.6) */
-#hdr-timer .ht-in,#hdr-timer .ht-out{font-family:'DM Mono',monospace;font-weight:500;white-space:nowrap;}
+#hdr-timer .ht-in,#hdr-timer .ht-out{font-family:var(--mono);font-weight:500;white-space:nowrap;}
 #hdr-timer .ht-in{position:relative;padding-left:5px;font-size:var(--fs-sm);color:var(--text-2);} /* 안 · 밖 두 시간은 크기 · 굵기 · 색이 같다 (진한 쪽이 커 보이지 않게) */
 #hdr-timer .ht-out{font-size:var(--fs-sm);color:var(--text-2);}
 @media (max-width:337px){#hdr-timer .ht-in{display:none;}} /* 칸 안 12 px 는 338 px 까지 105:10 앞뒤 여백이 같게(6 px) 들어간다: 아이폰 미니 375 · 작은 안드로이드 360 · 폴드 커버 약 344 와 그 언저리 변형까지. 더 좁으면 칸 안 글자 없이 채움만, 경과 시간은 밖에 그대로 */
-#hdr-rec-time{display:none;font-family:'DM Mono',monospace;font-size:var(--fs-sm);font-weight:500;letter-spacing:0;}
+#hdr-rec-time{display:none;font-family:var(--mono);font-size:var(--fs-sm);font-weight:500;letter-spacing:0;}
 #hdr-rec-time.show{display:inline;}
 #rec-hdr-btn.rec-on #rec-hdr-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;} /* 녹음 중엔 시간이 그 자리에. 화면 읽기에는 'REC 00:04' */
 #rec-hdr-btn.rec-on{gap:4px;border-color:var(--accent);color:var(--accent);background:var(--accent-soft);} /* gap 4: ● 00:00 이 64 안에. 버튼은 가만히 — 흐르는 시간이 '녹음 중' 을 말한다 */
@@ -164,14 +170,14 @@ button{font-family:inherit;color:inherit;-webkit-user-select:none;user-select:no
 #ref-drum-outer::after{bottom:0;background:linear-gradient(to top,var(--tuner-well) 20%,transparent);}
 #ref-drum-sel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:28px;border-top:.5px solid var(--ok);border-bottom:.5px solid var(--ok);pointer-events:none;z-index:1;}
 #ref-drum-inner{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;will-change:transform;}
-.ref-drum-item{height:28px;width:100%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:var(--fs-sm);color:var(--tuner-text-3);user-select:none;flex-shrink:0;}
+.ref-drum-item{height:28px;width:100%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:var(--fs-sm);color:var(--tuner-text-3);user-select:none;flex-shrink:0;}
 .ref-drum-item.active{color:var(--tuner-text-0);font-size:var(--fs-md);font-weight:var(--fw-md);}
 
 #tuner-body{flex:1;min-height:0;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;}
 #tuner-note-row{display:flex;align-items:center;justify-content:center;min-height:120px;position:relative;}
 #tuner-note-center-wrap{display:flex;flex-direction:column;align-items:center;position:relative;}
 #tuner-note-main{position:relative;display:inline-block;}
-#tuner-note{font-family:'DM Mono',monospace;font-size:min(var(--fs-d3),26vw);font-weight:var(--fw-md);line-height:1;letter-spacing:-.02em;color:var(--tuner-ink);display:block;transition:color var(--t-fast);}
+#tuner-note{font-family:var(--mono);font-size:min(var(--fs-d3),26vw);font-weight:var(--fw-md);line-height:1;letter-spacing:-.02em;color:var(--tuner-ink);display:block;transition:color var(--t-fast);}
 #tuner-note.tune{color:var(--ok);text-shadow:var(--tune-glow);}
 #tuner-note.empty{color:var(--tuner-empty);font-size:64px;letter-spacing:.05em;}
 #tuner-note.long{font-size:min(76px,19vw);} /* 세 글자 계이름(Sol · Fa♯ 의 Fa 는 두 글자) — 스페인어. 한 글자 폭의 세 배를 그대로 두면 옥타브·♯ 까지 카드를 넘는다 */
@@ -180,16 +186,16 @@ button{font-family:inherit;color:inherit;-webkit-user-select:none;user-select:no
 #tuner-card.tap-hint #tuner-start{display:flex;} #tuner-card.tap-hint #tuner-note-main{display:none;}
 #tuner-start-btn{height:var(--h-seg);padding:0 var(--s6);min-width:132px;background:transparent;border:1px solid var(--tuner-text-3);border-radius:var(--r-md);color:var(--tuner-text-1);font-size:var(--fs-base);font-weight:var(--fw-md);letter-spacing:.04em;cursor:pointer;} /* A 듣기·MIC 와 같은 외곽선 꼴 */
 #tuner-start-sub{font-size:var(--fs-sm);color:var(--tuner-text-2);min-height:1em;}
-#tuner-acc{position:absolute;top:4px;left:calc(100% + 2px);font-family:'DM Mono',monospace;font-size:var(--fs-d1);font-weight:var(--fw-md);color:var(--tuner-ink);white-space:nowrap;transition:color var(--t-fast);}
+#tuner-acc{position:absolute;top:4px;left:calc(100% + 2px);font-family:var(--mono);font-size:var(--fs-d1);font-weight:var(--fw-md);color:var(--tuner-ink);white-space:nowrap;transition:color var(--t-fast);}
 #tuner-acc.tune{color:var(--ok);}
-#tuner-oct{position:absolute;bottom:4px;left:calc(100% + 12px);font-family:'DM Mono',monospace;font-size:var(--fs-xl);color:var(--tuner-text-2);white-space:nowrap;}
+#tuner-oct{position:absolute;bottom:4px;left:calc(100% + 12px);font-family:var(--mono);font-size:var(--fs-xl);color:var(--tuner-text-2);white-space:nowrap;}
 #tuner-right{position:absolute;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;padding:2px 0;}
 /* Hz 는 ¢ 의 거울 자리, 드론 위의 '순정' 은 보조 음이름의 거울 자리. 값은 6칸 고정폭(core/hzReadout)이라 white-space:pre 로 앞 공백을 살린다 */
 #tuner-left{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:2px 0;pointer-events:none;}
-#tuner-just{font-family:'DM Mono',monospace;font-size:var(--fs-base);color:var(--tuner-text-3);white-space:nowrap;}
-#tuner-hz{font-family:'DM Mono',monospace;font-size:var(--fs-lg);color:var(--tuner-text-1);font-weight:var(--fw-md);white-space:pre;font-variant-numeric:tabular-nums;}
-#tuner-enharmonic{font-family:'DM Mono',monospace;font-size:var(--fs-base);color:var(--tuner-text-3);white-space:nowrap;}
-#tuner-cents{font-family:'DM Mono',monospace;font-size:var(--fs-lg);color:var(--tuner-text-1);font-weight:var(--fw-md);text-align:right;}
+#tuner-just{font-family:var(--mono);font-size:var(--fs-md);color:var(--tuner-text-3);white-space:nowrap;}
+#tuner-hz{font-family:var(--mono);font-size:var(--fs-lg);color:var(--tuner-text-1);font-weight:var(--fw-md);white-space:pre;font-variant-numeric:tabular-nums;}
+#tuner-enharmonic{font-family:var(--mono);font-size:var(--fs-base);color:var(--tuner-text-3);white-space:nowrap;}
+#tuner-cents{font-family:var(--mono);font-size:var(--fs-lg);color:var(--tuner-text-1);font-weight:var(--fw-md);text-align:right;}
 #tuner-history{flex:1;min-height:80px;border-radius:var(--r-sm);background:var(--tuner-bg);display:block;width:100%;border:none;position:relative;overflow:hidden;clip-path:inset(0 round var(--r-sm));} /* clip-path: 합성 레이어인 캔버스도 둥근 모서리로 확실히 자른다(옛 WebKit 은 overflow 만으로 못 자른 적이 있다) */
 #tuner-history-cv{position:absolute;left:0;bottom:0;width:100%;display:block;} /* 높이는 ui/tuner 가 비트맵에 맞춰 — 영역보다 크고 위쪽이 잘린다 */
 
@@ -198,7 +204,7 @@ button{font-family:inherit;color:inherit;-webkit-user-select:none;user-select:no
 #metro-card.flash-strong{animation:metroflash var(--flash-dur,.22s) ease-out forwards;} /* 접힘: 띠가 작아 면까지 칠한다 — 멀리서 보는 신호 */
 #metro-card.flash-ring{animation:metroring var(--flash-dur,.42s) linear forwards;} /* 펼침·전용: 카드가 커서 면은 칠하지 않고 테두리와 안쪽 가장자리의 옅은 번짐만. 짧게 진했다가 천천히 옅어진다(접힘의 옅은 면처럼 잔상이 남게) */
 #metro-hdr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);gap:10px;min-height:52px;}
-#metro-hdr-label{position:relative;display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:var(--fs-xl);color:var(--text);font-weight:var(--fw-md);white-space:nowrap;cursor:ns-resize;touch-action:none;user-select:none;justify-content:center;width:calc(11.8px + 12px + .6em + (.5px - .168em) + (-.18px - .113em) + 3ch + 8.2px);padding:8px 8.2px 8px 0;margin:-8px 0 -8px 1.8px;}
+#metro-hdr-label{position:relative;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:var(--fs-xl);color:var(--text);font-weight:var(--fw-md);white-space:nowrap;cursor:ns-resize;touch-action:none;user-select:none;justify-content:center;width:calc(11.8px + 12px + .6em + (.5px - .168em) + (-.18px - .113em) + 3ch + 8.2px);padding:8px 8.2px 8px 0;margin:-8px 0 -8px 1.8px;}
 /* 템포 칸은 늘 가장 넓은 ♩. = 200 의 폭(점4분음표 11.8 px + 칸 사이 6 px × 2 + = 상자 .6em 과 그 여백 + 숫자 3ch)이고 글자는 그 안 가운데 —
    두 자리 ↔ 세 자리 · 4/4 ↔ 6/8 로 바뀌어도 옆 점 줄이 움직이지 않고, 카드 왼쪽 끝 ↔ 글자와 글자 ↔ 첫 점의 여백이 같다.
    왼쪽 1.8 px · 오른쪽 8.2 px 는 그 둘을 같게 하는 값(카드 테 1 + 안쪽 16 + 1.8 ≈ 숫자 끝의 빈자리 .5 + 8.2 + 칸 사이 10, 픽셀로 잼) — 둘을 더하면 전의 오른쪽 10 px.
@@ -325,11 +331,11 @@ html:has(#main-body.two){--col:min(calc(100vw - 48px), 1100px);}
 .dial-tick{stroke:var(--line-strong);stroke-width:1.5;stroke-linecap:round;}
 .dial-tick.major{stroke:var(--text-3);stroke-width:2;}
 /* SVG font-size 는 viewBox user unit 이라 다이얼이 줄면 같이 준다 — ui/dial.ts 가 다이얼 px 를 재서 --dial-*-units 로 렌더 크기를 고정. 용어가 호 길이 상한에 걸리면 .no-names */
-.dial-num{fill:var(--text-3);font-family:'DM Mono',monospace;font-size:calc(var(--dial-num-units,10.5) * 1px);letter-spacing:-.02em;}
+.dial-num{fill:var(--text-3);font-family:var(--mono);font-size:calc(var(--dial-num-units,10.5) * 1px);letter-spacing:-.02em;}
 .dial-name{fill:var(--text-3);font-size:calc(var(--dial-name-units,8.5) * 1px);letter-spacing:.09em;text-transform:uppercase;}
 #dial.no-names .dial-name{display:none;}
 #dial-center{position:absolute;left:0;right:0;top:0;height:var(--dial-c2,calc(100% * 320 / 290));display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;gap:2px;}
-#dial-bpm{font-family:'DM Mono',monospace;font-size:clamp(44px,calc(var(--dial-px,320) * .2px),64px);font-weight:var(--fw-md);line-height:1;color:var(--text);letter-spacing:-.02em;} /* 다이얼에 비례, 44~64 */
+#dial-bpm{font-family:var(--mono);font-size:clamp(44px,calc(var(--dial-px,320) * .2px),64px);font-weight:var(--fw-md);line-height:1;color:var(--text);letter-spacing:-.02em;} /* 다이얼에 비례, 44~64 */
 #dial-name{font-size:var(--fs-sm);color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;}
 /* 접기/펼치기: grid-template-rows 0fr↔1fr */
 #metro-body-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--t-slow) ease;}
@@ -339,7 +345,7 @@ html:has(#main-body.two){--col:min(calc(100vw - 48px), 1100px);}
 #metro-body-wrap.collapsed #metro-body-clip{opacity:0;pointer-events:none;}
 #metro-bpm-row{display:flex;align-items:center;gap:10px;}
 #metro-bpm-wrap{display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;touch-action:none;}
-#metro-bpm{font-family:'DM Mono',monospace;font-size:min(var(--fs-d2),14vw);font-weight:var(--fw-md);line-height:1;min-width:90px;text-align:center;color:var(--text);}
+#metro-bpm{font-family:var(--mono);font-size:min(var(--fs-d2),14vw);font-weight:var(--fw-md);line-height:1;min-width:90px;text-align:center;color:var(--text);}
 /* 박 단위 음표 — 폰에서 헤더 ♩80 이 펼침에선 안 보이므로 본문 숫자가 '무엇을 세는지' 말한다(6/8 이면 ♩.) */
 #metro-bpm-line{display:flex;align-items:flex-end;justify-content:center;font-size:min(var(--fs-d2),14vw);line-height:1;}
 #metro-bpm-unit,#metro-bpm-eq{display:none;}
@@ -359,7 +365,7 @@ html:has(#main-body.two){--col:min(calc(100vw - 48px), 1100px);}
   #metro-bpm-line{min-width:3.1em;} /* ♩. = 200 의 실제 폭 3.058em 에 여유 .04em — 딱 맞추면(3.06) 브라우저마다 소수점 아래가 달라 줄이 넘치고 버튼 폭이 움찔한다 */
   #metro-bpm-wrap{align-self:stretch;justify-content:center;padding-bottom:5px;} /* 오른쪽 묶음 높이 전체가 끌기 영역. 음표+숫자의 잉크 가운데가 카드 본문(헤더 선 ~ 박자 버튼) 가운데에 오게 2.5 px 위로 — 상자 가운데 그대로면 잉크가 2~3 px 아래(오른쪽 묶음이 본문 가운데보다 4 px 아래에 있어서) */
   #metro-bpm-unit{display:flex;flex:none;height:.9em;margin:0 0 .076em 0;color:var(--text);}
-  #metro-bpm-eq{display:block;flex:none;font-family:'DM Mono',monospace;line-height:1;margin:0 .052em 0 .076em;color:var(--text);} /* 숫자와 같은 상자 — 막대 높이의 기준이 숫자 가운데 */
+  #metro-bpm-eq{display:block;flex:none;font-family:var(--mono);line-height:1;margin:0 .052em 0 .076em;color:var(--text);} /* 숫자와 같은 상자 — 막대 높이의 기준이 숫자 가운데 */
   #metro-bpm-unit .note-glyph{width:.366em;height:.9em;vertical-align:0;} #metro-bpm-unit .note-glyph.g-dq{width:.531em;display:none;}
   #metro-card.compound #metro-bpm-unit .g-q{display:none;} #metro-card.compound #metro-bpm-unit .g-dq{display:block;}
 #metro-adj-col{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;} /* min-width 0 + 슬라이더 min-width 0: 좁은 폰(320 px, 영어 'Volume')에서 ▶ 가 카드 밖으로 밀리지 않게 — 슬라이더가 줄어든다 */
@@ -378,7 +384,7 @@ input[type=range]::-moz-range-track{height:4px;background:var(--line);border-rad
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--text);border:2px solid var(--surface);cursor:pointer;}
 .m-grid{display:flex;gap:var(--s2);}
 #metro-grids-wrap{display:flex;flex-direction:column;gap:8px;}
-.m-seg{flex:1;min-width:0;height:var(--h-seg);background:transparent;border:1px solid var(--line-ctl);border-radius:var(--r-md);color:var(--text);font-family:'DM Mono',monospace;font-size:min(var(--fs-base),4.2vw);font-weight:var(--fw-md);gap:2px;padding:0;cursor:pointer;text-align:center;transition:border-color .1s,color .1s,background .1s;display:flex;align-items:center;justify-content:center;white-space:nowrap;} /* 다섯 칸 중 하나 — 「Libre」(스페인어)·큰 글꼴에서도 칸 안에(320 px 에서 13.4 px 까지 줄어든다) */
+.m-seg{flex:1;min-width:0;height:var(--h-seg);background:transparent;border:1px solid var(--line-ctl);border-radius:var(--r-md);color:var(--text);font-family:var(--mono);font-size:min(var(--fs-base),4.2vw);font-weight:var(--fw-md);gap:2px;padding:0;cursor:pointer;text-align:center;transition:border-color .1s,color .1s,background .1s;display:flex;align-items:center;justify-content:center;white-space:nowrap;} /* 다섯 칸 중 하나 — 「Libre」(스페인어)·큰 글꼴에서도 칸 안에(320 px 에서 13.4 px 까지 줄어든다) */
 .m-seg.on{border-color:var(--text-2);color:var(--text);background:var(--sel);}
 html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre' 는 화면 글꼴로 — 고정폭이면 360 px 폭의 메트로놈 전용 화면 칸(54 px)을 꽉 채운다. 다른 언어의 낱말은 고정폭 선언 그대로가 세로 자리가 맞는다 */
 
@@ -403,7 +409,7 @@ html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre
 .timer-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);}
 .timer-box{padding:4px 0;}
 .timer-lbl{font-size:var(--fs-sm);color:var(--text-2);letter-spacing:.02em;font-weight:var(--fw-md);margin-bottom:4px;}
-.timer-val{font-family:'DM Mono',monospace;font-size:var(--fs-2xl);color:var(--text);font-weight:var(--fw-md);}
+.timer-val{font-family:var(--mono);font-size:var(--fs-2xl);color:var(--text);font-weight:var(--fw-md);}
 .menu-btn-sm{height:var(--h-control);background:var(--surface);border:1px solid var(--line-ctl);border-radius:var(--r-md);color:var(--text);font-size:var(--fs-btn);font-weight:var(--fw-md);cursor:pointer;text-align:center;width:100%;}
 .menu-btn-sm.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft-on);} /* 켜짐 면은 바탕색 위 옅은 빨강 — 글자 대비 4.5:1 */
 #rec-list{display:flex;flex-direction:column;gap:8px;}
@@ -411,17 +417,17 @@ html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre
 .rec-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);cursor:pointer;}
 .rec-item-head{display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer;gap:10px;}
 .rec-item-head > div{min-width:0;} /* 긴 이름이 카드를 넓히지 않게 (flex 기본 min-width:auto 해제) */
-.rec-item-name{font-family:'DM Mono',monospace;font-size:var(--fs-md);color:var(--text);font-weight:var(--fw-md);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.rec-item-meta{font-family:'DM Mono',monospace;font-size:var(--fs-xs);color:var(--text-3);margin-top:3px;letter-spacing:.02em;}
+.rec-item-name{font-family:var(--mono);font-size:var(--fs-md);color:var(--text);font-weight:var(--fw-md);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rec-item-meta{font-family:var(--mono);font-size:var(--fs-xs);color:var(--text-3);margin-top:3px;letter-spacing:.02em;}
 .rec-item-meta:empty{display:none;}
 .rec-keep-link{color:var(--text-2);text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px 4px;margin:-6px -4px;} /* 예고문 안의 탭 가능한 꼬리 — 탭 영역은 패딩으로 키운다 */
-.rec-item-dur{font-family:'DM Mono',monospace;font-size:var(--fs-md);color:var(--text-2);}
+.rec-item-dur{font-family:var(--mono);font-size:var(--fs-md);color:var(--text-2);}
 .rec-item-detail{display:none;margin-top:10px;}
 .rec-item-detail.open{display:flex;flex-direction:column;gap:7px;}
 .rec-item-btn{flex:1;height:var(--h-seg);background:transparent;border:1px solid var(--line-ctl);border-radius:var(--r-sm);color:var(--text-2);font-size:var(--fs-btn-sm);font-weight:var(--fw-md);cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;padding:0 4px;} /* 낱말 가운데서 끊기지 않게(일본어 320 px 「ダウンロー/ド」) */
 .rec-play-btn{width:44px;height:44px;margin-left:-11px;background:transparent;border:none;color:var(--text);font-size:var(--fs-xl);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .tp-glyph{width:1em;height:1em;display:block;fill:currentColor;} /* 재생·정지·일시정지 — 버튼 font-size 가 크기, 가운데 맞춤은 flex 가(ui/dom setGlyph) */
-.rec-time{font-family:'DM Mono',monospace;font-size:var(--fs-sm);color:var(--text-2);white-space:nowrap;min-width:38px;text-align:right;}
+.rec-time{font-family:var(--mono);font-size:var(--fs-sm);color:var(--text-2);white-space:nowrap;min-width:38px;text-align:right;}
 .rec-player{display:flex;flex-direction:column;gap:7px;}
 .rec-player-top{display:flex;align-items:center;gap:8px;}
 .rec-item-btns{display:flex;gap:6px;}
@@ -431,7 +437,7 @@ html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre
 
 /* 설정 페이지 */
 #settings-wordmark{display:block;width:108px;height:auto;margin:var(--s6) auto 0;fill:var(--text);transform:translateX(1.2px);} /* 상자는 축 위지만 잉크 무게중심이 1.24 px 왼쪽(실측, 폭 108 px 고정이라 늘 같다) — 아래 버전·링크와 같은 눈 가운데로 */ /* 한 줄 워드마크(resources/wordmark.svg 와 같은 윤곽) */ /* 글자 윤곽을 패스로 넣은 워드마크(Bricolage Grotesque): 폰트 파일을 싣지 않는다 */
-#settings-version{font-family:'DM Mono',monospace;font-size:var(--fs-xs);color:var(--text-3);text-align:center;padding-top:var(--s2);} /* 눈 가운데는 ui/settings inkCenter 가 잉크 무게중심을 재서 맞춘다(숫자마다 무게가 달라 고정 보정으로는 못 맞춘다) */
+#settings-version{font-family:var(--mono);font-size:var(--fs-xs);color:var(--text-3);text-align:center;padding-top:var(--s2);} /* 눈 가운데는 ui/settings inkCenter 가 잉크 무게중심을 재서 맞춘다(숫자마다 무게가 달라 고정 보정으로는 못 맞춘다) */
 #settings-version .ver-dot{margin:0 -.08em;} /* 고정폭 글꼴의 점 칸(숫자 폭)을 좁혀 숫자가 한 덩어리로 */
 #settings-links{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:var(--s3);font-size:var(--fs-sm);color:var(--text-3);} /* 가운데 항목이 축, 양옆은 가운데 쪽으로 — 글자 길이가 달라도 점 간격은 좌우 같다 */
 #settings-links .sl-side{display:flex;align-items:center;min-width:0;}
@@ -455,7 +461,7 @@ html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre
 .doc-text strong{color:var(--text);font-weight:var(--fw-b);}
 .doc-text a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px;}
 .doc-text .doc-meta{font-size:var(--fs-sm);color:var(--text-3);margin-bottom:var(--s4);}
-#licenses-text{font-family:'DM Mono',monospace;font-size:var(--fs-xs);line-height:1.5;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;}
+#licenses-text{font-family:var(--mono);font-size:var(--fs-xs);line-height:1.5;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;}
 #settings-page{position:fixed;inset:0;touch-action:pan-y;background:var(--bg);z-index:60;opacity:0;pointer-events:none;visibility:hidden;transition:opacity var(--t-std),visibility 0s var(--t-std);overflow-y:auto;}
 #settings-page.open{opacity:1;pointer-events:all;visibility:visible;transition:opacity var(--t-std),visibility 0s;}
 #settings-inner{min-height:100%;display:flex;flex-direction:column;padding:var(--page-top) var(--s5) calc(var(--s6) + env(safe-area-inset-bottom,0px) + var(--settings-slack,0px));gap:var(--s3);max-width:480px;margin:0 auto;}
@@ -472,12 +478,12 @@ html[lang="es"] .m-seg[data-ts="1"]{font-family:inherit;} /* 스페인어 'Libre
 #lang-steps{flex-wrap:wrap;} /* 언어 6칸 = 3×2 */
 #lang-steps .step-btn{flex:0 0 33.3334%;font-size:var(--fs-md);line-height:1.15;padding:0 2px;} /* 한 단계 작게 — 네 글자(简体中文)·Español 이 320 px 폰의 칸에도 들어간다 */
 #lang-steps .step-btn:nth-child(3){border-right:none;} #lang-steps .step-btn:nth-child(n+4){border-top:1px solid var(--line);}
-#cents-steps .step-btn,#notenames-steps .step-btn[data-v="1"]{font-family:'DM Mono',monospace;} /* 모노는 숫자·음이름에만 */
+#cents-steps .step-btn,#notenames-steps .step-btn[data-v="1"]{font-family:var(--mono);} /* 모노는 숫자·음이름에만 */
 #cents-steps .step-btn.on,#notenames-steps .step-btn.on[data-v="1"]{font-weight:var(--fw-md);} /* DM Mono 는 300·400·500 만 싣는다 — 700 을 달라면 브라우저가 가짜로 번지게 굵힌다. 고른 칸은 바탕과 글자색으로 */
 
 /* 토스트 — 떠 있는 면 (배경에 묻히지 않게) */
 #toast-host{position:fixed;bottom:var(--toast-bottom,calc(var(--s6) + env(safe-area-inset-bottom,0px)));left:16px;right:16px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:200;pointer-events:none;} /* 양옆을 건다 — left:50% + translate 면 줄어드는 폭의 상한이 화면 절반(50vw)이라 짧은 안내도 3~4줄로 깨졌다 */
-.toast{background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 18px;font-size:var(--fs-md);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s,transform .22s;white-space:normal;text-align:center;box-shadow:0 6px 24px rgba(var(--shadow-rgb),.5);}
+.toast{background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 18px;font-size:var(--fs-md);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s,transform .22s;white-space:normal;text-align:center;text-wrap:pretty;box-shadow:0 6px 24px rgba(var(--shadow-rgb),.5);} /* pretty: 마지막 줄에 한 낱말 · 한 글자만 남지 않게(「꺼져요」 · 「止」) */
 button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:44px;} /* 누를 수 있는 안내는 버튼(ui/toast) — 모양은 다른 안내와 같게 */
 .toast.show{opacity:1;transform:translateY(0);}
 .toast.show.actionable{pointer-events:auto;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
@@ -493,10 +499,10 @@ button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:4
 #ed-back-btn{width:44px;height:44px;margin-left:-12px;background:none;border:none;color:var(--text);cursor:pointer;padding:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
 #ed-nav-title{font-size:var(--fs-xl);font-weight:var(--fw-b);color:var(--text);}
 #ed-file-row{padding:0 0 var(--s3);display:flex;align-items:center;justify-content:space-between;gap:10px;}
-#editor-title-display{font-family:'DM Mono',monospace;font-size:var(--fs-md);color:var(--text);font-weight:var(--fw-md);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+#editor-title-display{font-family:var(--mono);font-size:var(--fs-md);color:var(--text);font-weight:var(--fw-md);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
 #ed-title-edit{flex-shrink:0;}
 #editor-title-display{cursor:text;}
-#ed-title-input{flex:1;min-width:0;height:var(--h-compact);padding:0 10px;font-family:'DM Mono',monospace;font-size:max(16px,var(--fs-md));color:var(--text);font-weight:var(--fw-md);background:var(--surface);border:1px solid var(--line-ctl);border-radius:var(--r-sm);outline:none;} /* 16 px 이상 — 아이폰이 입력칸을 확대하지 않게 */
+#ed-title-input{flex:1;min-width:0;height:var(--h-compact);padding:0 10px;font-family:var(--mono);font-size:max(16px,var(--fs-md));color:var(--text);font-weight:var(--fw-md);background:var(--surface);border:1px solid var(--line-ctl);border-radius:var(--r-sm);outline:none;} /* 16 px 이상 — 아이폰이 입력칸을 확대하지 않게 */
 #ed-title-input:focus{border-color:var(--text-2);}
 #ed-title-input[hidden],#editor-title-display[hidden],#ed-title-edit[hidden]{display:none;}
 #ed-track-wrap{padding:0 var(--s5);flex-shrink:0;}
@@ -507,8 +513,8 @@ button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:4
 #ed-zoom-btn{color:var(--text);}
 #ed-zoom-btn.dim{opacity:.4;}
 #ed-zoom-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft-on);}
-#ed-cur{font-family:'DM Mono',monospace;font-size:var(--fs-xl);color:var(--text);font-weight:var(--fw-md);letter-spacing:.02em;}
-#ed-dur{font-family:'DM Mono',monospace;font-size:var(--fs-md);color:var(--text-2);}
+#ed-cur{font-family:var(--mono);font-size:var(--fs-xl);color:var(--text);font-weight:var(--fw-md);letter-spacing:.02em;}
+#ed-dur{font-family:var(--mono);font-size:var(--fs-md);color:var(--text-2);}
 #ed-track{position:relative;height:56px;cursor:pointer;margin-bottom:4px;touch-action:none;} /* 스크럽 조작면 — 드래그가 세로 스크롤로 새지 않게 */
 #ed-wave{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;}
 #ed-track-rail{position:absolute;top:50%;left:0;right:0;height:5px;background:var(--line);border-radius:3px;transform:translateY(-50%);}
@@ -516,7 +522,7 @@ button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:4
 #ed-ab-range{position:absolute;top:50%;height:3px;background:var(--accent);opacity:.35;border-radius:2px;transform:translateY(-50%);display:none;pointer-events:none;}
 #ed-a-handle,#ed-b-handle{position:absolute;top:50%;display:none;transform:translate(-50%,-50%);z-index:6;cursor:ew-resize;touch-action:none;}
 .ed-handle-bar{width:3px;height:32px;background:var(--accent);border-radius:2px;margin:0 auto;}
-.ed-handle-lbl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:var(--fs-xs);color:var(--accent);font-weight:var(--fw-md);margin-bottom:3px;white-space:nowrap;}
+.ed-handle-lbl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:var(--fs-xs);color:var(--accent);font-weight:var(--fw-md);margin-bottom:3px;white-space:nowrap;}
 .ed-handle-hit{position:absolute;inset:-20px;}
 .bm-tick{position:absolute;top:50%;width:2px;height:22px;background:var(--mark);border-radius:1px;transform:translate(-50%,-50%);z-index:2;pointer-events:none;}
 #ed-pos-handle{position:absolute;top:0;bottom:0;left:0%;width:2px;background:var(--text);transform:translateX(-50%);z-index:5;cursor:ew-resize;touch-action:none;}
@@ -524,21 +530,21 @@ button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:4
 #ed-pos-hit{position:absolute;inset:-16px -22px;} /* 손잡이 2 px → 누르는 폭 46 */
 #ed-ab-times{display:none;justify-content:space-between;margin-top:var(--s3);}
 /* 시각은 검정, A/B 글자만 빨강 */
-#ed-a-time,#ed-b-time{font-family:'DM Mono',monospace;font-size:var(--fs-sm);color:var(--text);font-weight:var(--fw-md);cursor:pointer;padding:8px 2px;margin:-8px 0;white-space:nowrap;} /* 0.1 초까지(A 00:01.5) 320 px 에서도 한 줄 */
+#ed-a-time,#ed-b-time{font-family:var(--mono);font-size:var(--fs-sm);color:var(--text);font-weight:var(--fw-md);cursor:pointer;padding:8px 2px;margin:-8px 0;white-space:nowrap;} /* 0.1 초까지(A 00:01.5) 320 px 에서도 한 줄 */
 #ed-a-time::first-letter,#ed-b-time::first-letter{color:var(--accent);}
 .ed-ab-time-group{display:inline-flex;align-items:center;gap:0;}
-.ed-nudge{width:44px;height:44px;margin:-12px -10px;background:none;border:none;color:var(--text-2);font-family:'DM Mono',monospace;font-size:var(--fs-lg);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.ed-nudge{width:44px;height:44px;margin:-12px -10px;background:none;border:none;color:var(--text-2);font-family:var(--mono);font-size:var(--fs-lg);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
 #ed-transport{display:flex;align-items:center;gap:var(--s2);padding:var(--s4);margin:var(--s3) var(--s5) var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);flex-shrink:0;}
 #ed-play-btn{width:var(--h-tall);height:var(--h-tall);background:var(--accent-fill);border:none;border-radius:50%;color:var(--on-accent);font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;}
 #ed-speed-ctrl{flex:1;display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:14px;}
 #ed-speed-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;}
 #ed-speed-lbl{font-size:var(--fs-md);font-weight:var(--fw-md);color:var(--text);}
 /* 값 라벨은 버튼이다(탭 → 원래 속도 ↔ 연습 속도). 빨간 글자는 이 앱에서 '선택됨' 이지 '누르세요' 가 아니다 */
-#ed-speed-val{font-family:'DM Mono',monospace;color:var(--text);padding:0 10px;letter-spacing:0;}
+#ed-speed-val{font-family:var(--mono);color:var(--text);padding:0 10px;letter-spacing:0;}
 #ed-speed{width:100%;flex:none;} /* 세로 flex 안에서는 flex:1 이 높이를 0 으로 접어 히트 높이가 4 px 이 된다 */
 #ed-ab-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s2);padding:0 var(--s5) var(--s4);flex-shrink:0;}
 .ed-ab-btn{height:var(--h-tall);padding:0 8px;background:var(--surface);border:1px solid var(--line-ctl);border-radius:var(--r-md);color:var(--text-2);font-family:inherit;font-size:var(--fs-base);font-weight:var(--fw-md);cursor:pointer;text-align:center;line-height:1.4;transition:border-color .1s,color .1s;}
-.ed-ab-btn b{font-family:'DM Mono',monospace;font-weight:var(--fw-md);}
+.ed-ab-btn b{font-family:var(--mono);font-weight:var(--fw-md);}
 .ed-ab-btn i{font-style:normal;} /* 번역되는 '반복' 글자 — 기울이지 않는다 */
 .ed-ab-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft-on);}
 .ed-ab-btn.dim,#ed-play-btn.dim{opacity:.4;}
@@ -551,7 +557,7 @@ button.toast{font-family:inherit;line-height:inherit;cursor:pointer;min-height:4
 #ed-bookmarks{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;}
 #ed-bm-empty{font-size:var(--fs-md);color:var(--text-3);}
 .bm-pill{display:flex;align-items:center;background:var(--surface);border:1px solid rgba(var(--mark-rgb),.45);border-radius:var(--r-sm);overflow:hidden;}
-.bm-pill-t{background:none;border:none;padding:8px 10px;font-family:'DM Mono',monospace;font-size:var(--fs-sm);color:var(--mark-text);font-weight:var(--fw-md);cursor:pointer;min-height:36px;}
+.bm-pill-t{background:none;border:none;padding:8px 10px;font-family:var(--mono);font-size:var(--fs-sm);color:var(--mark-text);font-weight:var(--fw-md);cursor:pointer;min-height:36px;}
 .bm-pill-x{position:relative;background:none;border:none;border-left:1px solid rgba(var(--mark-rgb),.25);color:var(--text-3);font-size:var(--fs-xs);cursor:pointer;padding:8px 10px;line-height:1;min-height:36px;} .bm-pill-x::after{content:"";position:absolute;inset:-4px -6px;}
 #ed-actions{margin-top:auto;display:flex;gap:var(--s2);padding:0 var(--s5) calc(env(safe-area-inset-bottom,0px) + var(--s4));flex-shrink:0;}
 #ed-dl-btn,#ed-export-btn{flex:1;height:var(--h-control);background:var(--surface);border:1px solid var(--line-ctl);border-radius:var(--r-md);color:var(--text);font-size:var(--fs-btn);font-weight:var(--fw-md);}

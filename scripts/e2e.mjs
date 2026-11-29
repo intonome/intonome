@@ -1748,6 +1748,8 @@ await scenario('drone: pick → red note and "just" on the tuner, tap stops; DRO
   assert.deepEqual(await st(), { label: '레', on: true, pop: false, a: false }, '레가 울리고 창은 닫힌다')
   const just = () => p.evaluate(() => document.getElementById('tuner-just').textContent)
   assert.equal(await just(), '순정률', '드론이 울리는 동안 튜너에 순정률 표시')
+  const hint = await p.evaluate(() => document.getElementById('toast-host').textContent)
+  assert.ok(hint.includes("'레' 버튼") && hint.includes('순정률'), `처음 울릴 때 한 번: 끄는 법은 지금 보이는 음이름으로, 순정률 한 문장 — ${hint}`)
   await p.click('#drone-btn'); await sleep(p, 250)
   assert.deepEqual(await st(), { label: 'DRONE', on: false, pop: false, a: false }, '켜진 채 누르면 끈다 (창을 열지 않는다)')
   assert.equal(await just(), '', '끄면 표시도 사라진다')

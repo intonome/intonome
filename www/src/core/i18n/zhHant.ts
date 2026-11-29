@@ -25,7 +25,7 @@ export const ZH_HANT: Record<TKey, string> = {
   'hdr.drone': 'DRONE',
   'drone.pick': '選擇持續音',
   'drone.stop': '停止持續音 {note}',
-  'drone.hint': '所選的音會一直響。再點一下上方的 DRONE 按鈕就會停止',
+  'drone.hint': '所選的音會一直響。與持續音構成的三\u2060度、六\u2060度以純律校準。再點一下上方的「{note}」按鈕就會停止',
 
   'mic.titleOff': '請開啟麥克風',
   'mic.titleBlocked': '麥克風已被封鎖',

@@ -26,7 +26,7 @@ export const KO = {
   'hdr.drone': 'DRONE',
   'drone.pick': '드론 음 고르기',
   'drone.stop': '드론 {note} 끄기',
-  'drone.hint': "고른 음이 계속 울려요. 드론 위의 3도 · 6도는 순정률로 맞춰요. 위쪽 '{note}' 버튼을 다시 누르면 꺼져요",
+  'drone.hint': "고른 음이 계속 울려요. 드론 위의 3도 · 6도는 순정률 기준이에요. 위쪽 '{note}' 버튼을 다시 누르면 꺼져요",
 
   // 마이크 안내
   'mic.titleOff': '마이크를 켜 주세요',
@@ -65,7 +65,7 @@ export const KO = {
 
   // 오디오
   'audio.cantStart': '소리를 낼 수 없어요. 앱을 완전히 닫았다가 다시 열어 주세요',
-  'audio.interruptedMetro': '오디오가 중단되어 메트로놈을 멈췄어요',
+  'audio.interruptedMetro': '오디오가 중단돼 메트로놈을 멈췄어요',
   'audio.interruptedTap': '오디오가 중단됐어요. 화면을 누르면 다시 시작해요',
 
   // 메트로놈
@@ -103,7 +103,7 @@ export const KO = {
   'rec.startedMetroSilent': '녹음에 섞이지 않게 메트로놈 소리를 껐어요',
   'rec.done': '녹음 완료',
   'rec.doneTap': '녹음 완료 · 눌러서 목록 보기',
-  'rec.doneTapFirst': '녹음 완료 · 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요 · 눌러서 목록 보기',
+  'rec.doneTapFirst': '녹음 완료 · 30일 뒤 자동으로 지워져요. 설정에서 영구 보관으로 바꿀 수 있어요 · 눌러서 목록 보기',
   'rec.position': '재생 위치',
   'rec.empty': '아직 녹음이 없어요',
   'rec.showOlder': '이전 녹음 {n}개 보기',
@@ -127,19 +127,19 @@ export const KO = {
   'rec.micMuted': '지금은 마이크를 쓸 수 없어요. 통화 중이거나 다른 앱이 쓰고 있어요',
   'rec.already': '이미 녹음 중이에요',
   'rec.unsupported': '이 기기에서는 녹음을 지원하지 않아요',
-  'rec.errSaved': '녹음 중 오류가 나서 거기까지 저장했어요',
+  'rec.errSaved': '녹음 중 오류가 나서 그 전까지 저장했어요',
   'rec.saveFailed': '녹음을 저장하지 못했어요',
   'rec.noWaveform': '녹음은 저장했지만 파형을 만들지 못했어요',
   'rec.chunkFailed': '저장 공간이 부족해 녹음이 저장되지 않을 수 있어요. 공간을 비워 주세요',
   'rec.sessionOnly': '녹음을 저장하지 못했어요. 앱을 닫기 전에 다운로드해 두세요',
   'rec.startFailed': '녹음을 시작하지 못했어요. 앱을 완전히 닫았다가 다시 열어 주세요',
   'rec.rolledOver': '60분이 넘어 새 파일로 이어서 녹음해요',
-  'rec.savedOnCut': '마이크가 끊겨 그 전까지 녹음한 것을 저장했어요',
+  'rec.savedOnCut': '마이크가 끊겨 그 전까지 저장했어요',
   'rec.savedOnHide': '앱을 나가서 녹음을 끝내고 저장했어요',
   'rec.recovered': '저장되지 않았던 녹음 {n}개를 복구했어요',
   'rec.expiredDeleted': '30일이 지난 녹음 {n}개를 지웠어요',
   'rec.recoveredSuffix': '_복구',
-  'rec.dbFailed': '녹음 저장소를 열 수 없어요. 녹음은 앱을 닫으면 사라지니 다운로드해 두세요',
+  'rec.dbFailed': '녹음 저장소를 열 수 없어요. 앱을 닫으면 사라지니 다운로드해 두세요',
   'rec.metaFailed': '편집 정보를 저장하지 못했어요',
 
   // 편집기

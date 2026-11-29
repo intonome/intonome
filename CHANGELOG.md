@@ -7,6 +7,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 Look
 - Notices that run to two lines or more read from the left edge instead of being centred line by line; one-line notices still sit in the middle (the box shrinks to its text)
 
+Wording
+- The first drone notice says thirds and sixths over the drone are measured against just intonation (Korean 순정률 기준이에요, Japanese 純正律が基準です, Chinese 以纯律为准 / 以純律為準, Spanish se miden con la afinación justa); it used to read as if you were the one tuning them
+- Korean: the first saved recording says recordings are deleted automatically after 30 days and can be kept for good (영구 보관) in Settings, without saying 보관 twice. A cut-off mic or an error while recording now says it saved what came before (그 전까지 저장했어요); the notice when recording storage can't open (also in Japanese) no longer says 'recording' twice; the metronome's audio-interrupted notice uses the app's spoken style (중단돼)
+
 Settings
 - Korean: the line under Keep recordings no longer starts with the word of its title ("30일이 지나면 자동으로 지울지 정해요"); it still holds whichever option is picked
 

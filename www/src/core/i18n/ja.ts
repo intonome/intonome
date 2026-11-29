@@ -25,7 +25,7 @@ export const JA: Record<TKey, string> = {
   'hdr.drone': 'DRONE',
   'drone.pick': 'ドローンの音を選ぶ',
   'drone.stop': 'ドローン {note} を止める',
-  'drone.hint': '選んだ音が鳴り続けます。ドローンとの3度\u2060・\u20606度は純正律で合わせます。上の「{note}」ボタンをもう一度タップすると止まります',
+  'drone.hint': '選んだ音が鳴り続けます。ドローンとの3度\u2060・\u20606度は純正律が基準です。上の「{note}」ボタンをもう一度タップすると止まります',
 
   'mic.titleOff': 'マイクをオンにしてください',
   'mic.titleBlocked': 'マイクがブロックされています',
@@ -135,7 +135,7 @@ export const JA: Record<TKey, string> = {
   'rec.recovered': '保存されていなかった録音 {n}件を復元しました',
   'rec.expiredDeleted': '30日を過ぎた録音 {n}件を削除しました',
   'rec.recoveredSuffix': '_復元',
-  'rec.dbFailed': '録音の保存場所を開けません。録音はアプリを閉じると消えるので、「保存」で書き出しておいてください',
+  'rec.dbFailed': '録音の保存場所を開けません。アプリを閉じると消えるので、「保存」で書き出しておいてください',
   'rec.metaFailed': '編集内容を保存できませんでした',
 
   'ed.title': '編集',

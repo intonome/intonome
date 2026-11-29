@@ -100,7 +100,7 @@ const waitUntil = async (p, fn, ms = 4000, what = 'condition', arg = undefined) 
 /** 마이크 차단 안내가 떠 있을 때만 닫는다 — 없는 버튼에 click 을 걸면 기본 타임아웃 30 s 를 기다렸다 삼킨다 */
 const dismissMicPopup = async (p) => { if (await p.locator('#mic-popup-bg.show').count()) await p.click('#mic-popup-cancel') }
 /** 지금 뜬 토스트의 글이 기대한 값이 될 때까지 — 고정 sleep 뒤 한 번 읽으면 바쁜 기계에서 흔들린다 */
-const REC_SAVED_FIRST = '녹음 완료 · 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요 · 눌러서 목록 보기' // 새 기기에서 처음 저장할 때의 안내
+const REC_SAVED_FIRST = '녹음 완료 · 30일 뒤 자동으로 지워져요. 설정에서 영구 보관으로 바꿀 수 있어요 · 눌러서 목록 보기' // 새 기기에서 처음 저장할 때의 안내
 const waitToast = (p, text, ms = 3000) => waitUntil(p, t => document.getElementById('toast')?.textContent === t, ms, `toast "${text}"`, text)
 
 // 튜너
@@ -2148,14 +2148,14 @@ await scenario('rec: the system muting the mic pauses the recording — a blip c
   await p.click('#rec-hdr-btn'); await sleep(p, 2200)
   await setVisibility(p, 'hidden'); await mute('mute'); await sleep(p, 3000)
   await setVisibility(p, 'visible'); await mute('unmute')
-  await waitToast(p, '마이크가 끊겨 그 전까지 녹음한 것을 저장했어요')
+  await waitToast(p, '마이크가 끊겨 그 전까지 저장했어요')
   assert.equal(await p.evaluate(() => document.getElementById('rec-hdr-btn').classList.contains('rec-on')), false, '녹음은 끝났다')
   assert.deepEqual(await items(), ['00:02', '00:04'], '길이는 막힌 시점까지 — 무음 3 초가 붙지 않는다')
   assert.equal(await p.evaluate(() => window.__tt.stats().micOpen), true, '마이크는 그대로 — 튜너는 이어서 쓴다')
   // 막힌 채 풀리지 않아도(아이폰은 전화 뒤 한동안 막혀 있기도 하다) 1.5 s 뒤 막힌 시점까지 저장하고 끝낸다
   await sleep(p, 2700) // 위 토스트가 사라지게
   await p.click('#rec-hdr-btn'); await sleep(p, 1200); await mute('mute')
-  await waitToast(p, '마이크가 끊겨 그 전까지 녹음한 것을 저장했어요', 4000)
+  await waitToast(p, '마이크가 끊겨 그 전까지 저장했어요', 4000)
   assert.deepEqual(await items(), ['00:01', '00:02', '00:04'])
   // 막혀 있는 동안 REC: 빈 파일을 만들지 않고 알린다
   await sleep(p, 2700)

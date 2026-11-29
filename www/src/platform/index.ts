@@ -2,6 +2,7 @@
 import { fitScale, fitWidth, PANE_QUERY } from '../core/fit.ts'
 import { t } from '../core/i18n/index.ts'
 import { notice, noticeListening } from '../core/notice.ts'
+import { isIPadNav } from '../core/micLevel.ts'
 declare global { interface Window { Capacitor?: unknown } }
 
 export const isNative = (): boolean => typeof window !== 'undefined' && !!window.Capacitor
@@ -14,6 +15,9 @@ export const isIOS = (): boolean => {
   const p = navigator.platform || ''
   return /iPad|iPhone|iPod/.test(p) || (p === 'MacIntel' && navigator.maxTouchPoints > 1) || /iPad|iPhone|iPod/.test(navigator.userAgent)
 }
+
+/** 아이패드(iPadOS 의 데스크톱 모드 Safari 포함) */
+export const isIPad = (): boolean => typeof navigator !== 'undefined' && isIPadNav(navigator)
 
 /** 앱(Capacitor)이면 body 에 표식. 상태바 색은 setStatusBarTheme */
 /** 홈 화면 앱이 상태바 밑까지 그려지는지(위쪽 safe-area > 0) 재서 html.sb-under 로 알린다 — style.css 가 그때만 높이를 lvh 로 */

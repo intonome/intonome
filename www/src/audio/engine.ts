@@ -3,7 +3,8 @@
  * 마이크 파이프라인: 마이크 → AudioWorklet(capture) → MessagePort → Worker(analysis) → tunerStore
  */
 import { tunerStore, settingsStore, droneStore } from '../state/index.ts'
-import { isNative } from '../platform/index.ts'
+import { isNative, isIPad } from '../platform/index.ts'
+import { gateFor, IPAD_QUIET_DB } from '../core/micLevel.ts'
 import { t as tr } from '../core/i18n/index.ts'
 import { notice } from '../core/notice.ts'
 import type { WorkerIn, WorkerOut } from './messages.ts'
@@ -84,10 +85,10 @@ export function setIdleCheck(fn: () => boolean): void { idleCheck = fn }
 export function suspendIfIdle(): void { if (A.ac && A.ac.state === 'running' && !A.micStream && idleCheck?.()) void A.ac.suspend().catch(() => {}) }
 export const micOpen = (): boolean => !!A.micStream
 
-/** 설정 → 분석기 설정 (평활 계수는 43 Hz 프레임 기준) */
+/** 설정 → 분석기 설정 (평활 계수는 43 Hz 프레임 기준). 감도 문턱은 기기 입력 크기로 맞춘다 — 아이패드는 날입력이 작다(core/micLevel). 설정에 보이는 단계 · 저장값은 그대로 */
 function analyzerSettings(): AnalyzerSettings {
   const s = settingsStore.get()
-  return { rmsMin: s.rmsMin, smoothing: s.smoothing, refHz: s.refHz, tolCents: s.tolCents, justRoot: droneStore.get().pitchClass ?? -1 }
+  return { rmsMin: gateFor(s.rmsMin, isIPad() ? IPAD_QUIET_DB : 0), smoothing: s.smoothing, refHz: s.refHz, tolCents: s.tolCents, justRoot: droneStore.get().pitchClass ?? -1 }
 }
 function sendToWorker(m: WorkerIn, transfer?: Transferable[]): void { A.worker?.postMessage(m, transfer ?? []) }
 

@@ -4,7 +4,7 @@
 /** e2e 시나리오 이름의 앞부분(정규식 조각)과 그 영역의 파일들 */
 const AREAS = [
   { e2e: ['tuner', 'ref drum', 'detect', 'metro\\+tuner', 'perf', 'settings: note names'], bench: true,
-    files: [/^www\/src\/core\/pitch\//, /^www\/src\/core\/playing\//, /^www\/src\/core\/(trace|hzReadout|note|hist)\.ts$/, /^www\/src\/audio\/analysis(\.worker)?\.ts$/, /^www\/src\/ui\/tuner\.ts$/] },
+    files: [/^www\/src\/core\/pitch\//, /^www\/src\/core\/playing\//, /^www\/src\/core\/(trace|hzReadout|note|hist|micLevel)\.ts$/, /^www\/src\/audio\/analysis(\.worker)?\.ts$/, /^www\/src\/ui\/tuner\.ts$/] },
   { e2e: ['drone', 'Play A'], bench: true,
     files: [/^www\/src\/core\/drone\.ts$/, /^www\/src\/audio\/refTone\.ts$/, /^www\/src\/ui\/(drone|refPanel)\.ts$/] },
   { e2e: ['metro', 'layout', 'drag ticks', 'keys'],

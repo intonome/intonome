@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+Tuner
+- iPad: the microphone setting hears about 12 dB further. With the system's voice processing off, which the tuner needs to hear sustained notes as they are, an iPad's raw input is far quieter than a phone's: on an iPad 11 Pro, High heard about what Low hears on a phone. Each of Low, Normal and High is now 12 dB more sensitive on an iPad, so each step hears about what it hears on a phone (2 dB less, to stay on the safe side). Settings show the same steps, and phones, Android and recordings are unchanged
+
 Look
 - Notices that run to two lines or more read from the left edge instead of being centred line by line; one-line notices still sit in the middle (the box shrinks to its text)
 

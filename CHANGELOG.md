@@ -7,6 +7,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 Look
 - Notices that run to two lines or more read from the left edge instead of being centred line by line; one-line notices still sit in the middle (the box shrinks to its text)
 
+Settings
+- Korean: the line under Keep recordings no longer starts with the word of its title ("30일이 지나면 자동으로 지울지 정해요"); it still holds whichever option is picked
+
 ## [2.11.2] - 2026-11-29
 With the drone on, the tuner judges thirds and sixths against it in just intonation and says so with a small label; the first drone notice explains it. The first-run guide is down to two cards: recording is explained when the first recording is saved. A long press on the cards no longer buzzes on Android, and Korean, Japanese and Chinese note names on Windows use modern fonts. Otherwise the app works as in 2.11.1.
 

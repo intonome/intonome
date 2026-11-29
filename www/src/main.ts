@@ -53,6 +53,7 @@ loadSettings(); startSettingsAutosave()
 // 화면
 mountLang(); mountTheme(); onThemeChange(retheme)
 mountTuner(); mountRefDrum(); mountMetro(); mountRefPanel(); mountDrone(); mountMenu(); mountSettings(); mountAbout()
+on(q('main-body'), 'contextmenu', (e: Event) => e.preventDefault()) // 카드를 꾹 누르면 브라우저 · WebView 가 길게 누르기 메뉴를 열려 하며 진동했다(글자 선택은 CSS 가 막는다). 안에 글자 넣는 칸 · 링크가 없다
 mountTimer()
 mountRecList(openEditor, closeEditorIfEditing); mountEditor()
 // 처음 안내: 새로 설치한 기기에서만 저절로(이미 쓰던 기기는 업데이트로 받아도 안 뜬다). 끝내거나 그만두면 다시 안 뜬다
@@ -89,8 +90,14 @@ mountMicPopup(tryOpenMic); onMicRetryFailed(() => toast(t('mic.retryFailed')))
 mountRecHeader(() => tryOpenMic(true)) // REC 가 마이크를 켠다 — 직접 누른 것이므로 차단이면 안내
 setMicOpener(() => startInGesture()) // 꺼진 채 남은 튜너의 시작 버튼 (정의는 아래 — 누를 때 부른다)
 const droneOn = (): boolean => droneStore.get().pitchClass !== null
+// 처음 녹음을 저장할 때 한 번: 얼마나 남는지 · 바꾸는 곳(처음 안내의 REC 장이 하던 말 — 녹음이 생긴 그때가 궁금한 때다). 영구 보관을 고른 사람에겐 틀린 말이라 띄우지 않는다
+const FIRST_SAVE_KEY = 'intonome.hint.recKeep'
+const firstSaveNotice = (): boolean => {
+  try { if (localStorage.getItem(FIRST_SAVE_KEY)) return false; localStorage.setItem(FIRST_SAVE_KEY, '1') } catch { return false } // 저장이 막히면 띄우지 않는다 — 매번 뜨지 않게
+  return settingsStore.get().autoDelete
+}
 // audio·persist·platform 이 알리는 한 줄은 모두 토스트로. 녹음 완료만은 눌러서 바로 목록으로 — 「완료」 뿐이면 어디서 듣는지 몰랐다
-onNotice((msg, ms) => { if (msg === t('rec.done')) toast(t('rec.doneTap'), undefined, openMenu); else toast(msg, ms) })
+onNotice((msg, ms) => { if (msg === t('rec.done')) toast(t(firstSaveNotice() ? 'rec.doneTapFirst' : 'rec.doneTap'), undefined, openMenu); else toast(msg, ms) })
 // 녹음 재생도 유휴가 아니다 — 재생이 보정 게인 그래프를 타면 컨텍스트가 잠들 때 무음이 된다
 setIdleCheck(() => !metroStore.get().playing && !refToneStore.get().active && !droneOn() && !playbackActive())
 startAnalysis()

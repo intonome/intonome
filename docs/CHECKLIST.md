@@ -11,8 +11,8 @@ User-facing scenarios. `[A]` items are automated (CI checks them every time); `[
 - [D] Android app: tries the mic on launch; a toast explains how to allow it if denied
 
 ## First-run guide
-- [A] New install: once the tuner is on, a guide lights three parts in turn (A =, the metronome card, REC), then a start card. The A = card asks to set the A you tune to; sliding it says "A = 440 Hz is set" and the number follows further slides; the value stays. REC says it records at once, keeps recordings on this device for 30 days, and that Settings › Keep recordings keeps them. Sliding A = and swiping the metronome card (up, up to the metronome-only view, down, down) change the note; × / Esc close it; it never shows again
-- [A] Anything changed or started during a step is put back when the step is left (tempo, metronome, card size), except the A that was set; going to the background on the A card keeps it and does not ask again; lit buttons that are only pointed out (REC) do nothing; Space doesn't start the metronome under it
+- [A] New install: once the tuner is on, a guide lights two parts in turn (A =, the metronome card), then a start card. The A = card asks to set the A you tune to; sliding it says "A = 440 Hz is set" and the number follows further slides; the value stays. REC and DRONE are explained where they are first used (the first saved recording, the first drone note), not here. Sliding A = and swiping the metronome card (up, up to the metronome-only view, down, down) change the note; × / Esc close it; it never shows again
+- [A] Anything changed or started during a step is put back when the step is left (tempo, metronome, card size), except the A that was set; going to the background on the A card keeps it and does not ask again; buttons behind the guide (REC) do nothing; Space doesn't start the metronome under it
 - [A] An install with saved settings never sees it; there is no replay in Settings
 - [A] Large screens: on a magnified tablet the steps are the same as on a phone and the bubble stays on screen; with two panes the metronome step points at the dial pane, asks for nothing to be tried, and the bubble does not cover the pane
 - [D] Android: the back button closes the guide; the status bar dims with it and comes back
@@ -88,6 +88,7 @@ User-facing scenarios. `[A]` items are automated (CI checks them every time); `[
 ## Recording
 - [A] Start/stop from the header REC (the menu only lists recordings); while recording the elapsed time replaces REC inside the button and the button keeps its size; the button stays still and only its dot pulses slowly (2 s)
 - [A] Without the mic, REC turns it on and then records
+- [A] The first recording saved on a device: the tappable "Recording saved" notice also says recordings are kept for 30 days and Forever can be chosen in Settings; later ones are the short notice. Someone who already picked Forever gets the short one (e2e for the first and the second)
 - [A] New recording at the top of the list, named `YYYYMMDD_HHMM`, with its length
 - [A] Newest one open, the rest behind "Show N older recordings"
 - [A] Play/pause, seek, only one plays at a time
@@ -150,6 +151,7 @@ User-facing scenarios. `[A]` items are automated (CI checks them every time); `[
 - [A] Header LED row fits with a three-digit BPM on 360 px phones
 - [D] Readable from 60–90 cm; REC, size and drum usable while holding a bow
 - [D] Larger system font sizes on the tuner card layout
+- [D] Android app: a long press on the tuner or metronome card neither selects text nor vibrates (`cap:sync` turns the web view's haptic feedback off in MainActivity, and the page cancels the long-press menu — e2e for the latter); drag ticks still vibrate
 - [D] Windows Chrome: Korean, Japanese and Chinese note names and labels in the tuner draw in Malgun Gothic, Yu Gothic UI or Meiryo, Microsoft YaHei and Microsoft JhengHei, not the old default fixed-width fonts (Android, iPhone and Mac draw as before: the screenshot baselines are unchanged)
 - [D] Android 15 edge-to-edge: header clear of the status bar; adaptive launcher icon, and the home-screen web app icon the same size with the outer ring clear of the edges; app name "Intonome"
 - [A] Android app: the launch logo images fit the safe zone that every device icon shape keeps, one per screen density; under the system launch screen the page is a plain cover in the launch background colour, lifted only after the logo has had time to fade

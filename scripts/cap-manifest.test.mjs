@@ -2,7 +2,7 @@ import { describe, test, expect } from 'vitest'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { setAllowBackup, isWebBuildHtml, setSplashTheme, setSplashLogo, copySplashLogo, SPLASH_LOGO_DENSITIES, setOptionalFeature, setWideViewport, WIDE_VIEWPORT_CALL } from './cap-manifest.mjs'
+import { setAllowBackup, isWebBuildHtml, setSplashTheme, setSplashLogo, copySplashLogo, SPLASH_LOGO_DENSITIES, setOptionalFeature, setWebViewSettings, WIDE_VIEWPORT_CALL, NO_HAPTICS_CALL } from './cap-manifest.mjs'
 
 // Capacitor 8 템플릿이 실제로 내보내는 형태
 const TEMPLATE = `<application android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name">`
@@ -27,17 +27,30 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {}
 `
-describe('setWideViewport', () => {
-  test('the template activity gets an onCreate that turns the setting on after the bridge exists', () => {
-    const out = setWideViewport(ACTIVITY)
-    expect(out).toContain(WIDE_VIEWPORT_CALL)
-    expect(out.indexOf('super.onCreate(savedInstanceState);')).toBeLessThan(out.indexOf(WIDE_VIEWPORT_CALL))
+describe('setWebViewSettings', () => {
+  test('the template activity gets an onCreate that sets both after the bridge exists', () => {
+    const out = setWebViewSettings(ACTIVITY)
+    for (const c of [WIDE_VIEWPORT_CALL, NO_HAPTICS_CALL]) { expect(out).toContain(c); expect(out.indexOf('super.onCreate(savedInstanceState);')).toBeLessThan(out.indexOf(c)) }
     expect(out.startsWith('package com.intonome.app;')).toBe(true)
     expect((out.match(/\{/g) ?? []).length).toBe((out.match(/\}/g) ?? []).length)
   })
-  test('idempotent', () => { const once = setWideViewport(ACTIVITY); expect(setWideViewport(once)).toBe(once) })
-  test('a body on its own lines is still the empty template', () => expect(setWideViewport(ACTIVITY.replace('{}', '{\n}'))).toContain(WIDE_VIEWPORT_CALL))
-  test('an activity someone edited is left alone', () => expect(setWideViewport(ACTIVITY.replace('{}', '{ int x; }'))).toBe(null))
+  test('idempotent', () => { const once = setWebViewSettings(ACTIVITY); expect(setWebViewSettings(once)).toBe(once) })
+  test('a body on its own lines is still the empty template', () => expect(setWebViewSettings(ACTIVITY.replace('{}', '{\n}'))).toContain(NO_HAPTICS_CALL))
+  test('an activity patched by 2.11.0 / 2.11.1 (wide viewport only) gets the haptics line added once, nothing else changes', () => {
+    const old = ACTIVITY.replace('{}', `{
+    @Override
+    protected void onCreate(android.os.Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getBridge() != null) getBridge().getWebView().${WIDE_VIEWPORT_CALL};
+    }
+}`)
+    const out = setWebViewSettings(old)
+    expect(out.split(WIDE_VIEWPORT_CALL).length - 1).toBe(1); expect(out.split(NO_HAPTICS_CALL).length - 1).toBe(1)
+    expect(out.indexOf(WIDE_VIEWPORT_CALL)).toBeLessThan(out.indexOf(NO_HAPTICS_CALL))
+    expect(out.replace(/\n[^\n]*setHapticFeedbackEnabled\(false\);/, '')).toBe(old)
+    expect(setWebViewSettings(out)).toBe(out)
+  })
+  test('an activity someone edited is left alone', () => expect(setWebViewSettings(ACTIVITY.replace('{}', '{ int x; }'))).toBe(null))
 })
 
 describe('isWebBuildHtml', () => {

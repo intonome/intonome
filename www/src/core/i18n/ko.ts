@@ -104,6 +104,7 @@ export const KO = {
   'rec.startedMetroSilent': '녹음 시작 · 녹음에 섞이지 않게 메트로놈 소리를 껐어요',
   'rec.done': '녹음 완료',
   'rec.doneTap': '녹음 완료 · 눌러서 목록 보기',
+  'rec.doneTapFirst': '녹음 완료 · 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요 · 눌러서 목록 보기',
   'rec.position': '재생 위치',
   'rec.empty': '아직 녹음이 없어요',
   'rec.showOlder': '이전 녹음 {n}개 보기',
@@ -228,10 +229,7 @@ export const KO = {
   'tour.metroDoneBody': '♩ 옆 숫자를 위아래로 밀면 빠르기가 바뀌어요',
   'tour.bpmDone': '이렇게 바꾸면 돼요',
   'tour.bpmDoneBody': '다음으로 넘어가면 원래대로 돌아가요',
-  'tour.rec': 'REC',
   // \u00a0(줄 안 바꿈 공백): 한 글자 꾸밈말(그·이)이 줄 끝에 홀로 남지 않게
-  'tour.recBody': '누르면 바로 녹음돼요. 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요',
-  'tour.recBodyNative': '누르면 바로 녹음돼요. 앱을 나가면 멈춰요. 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요',
   'tour.end': '준비됐어요',
   'tour.endBody': '이제 A현부터 맞춰 볼까요?',
   'tour.start': '시작하기',

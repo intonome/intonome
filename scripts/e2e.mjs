@@ -100,6 +100,7 @@ const waitUntil = async (p, fn, ms = 4000, what = 'condition', arg = undefined) 
 /** 마이크 차단 안내가 떠 있을 때만 닫는다 — 없는 버튼에 click 을 걸면 기본 타임아웃 30 s 를 기다렸다 삼킨다 */
 const dismissMicPopup = async (p) => { if (await p.locator('#mic-popup-bg.show').count()) await p.click('#mic-popup-cancel') }
 /** 지금 뜬 토스트의 글이 기대한 값이 될 때까지 — 고정 sleep 뒤 한 번 읽으면 바쁜 기계에서 흔들린다 */
+const REC_SAVED_FIRST = '녹음 완료 · 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요 · 눌러서 목록 보기' // 새 기기에서 처음 저장할 때의 안내
 const waitToast = (p, text, ms = 3000) => waitUntil(p, t => document.getElementById('toast')?.textContent === t, ms, `toast "${text}"`, text)
 
 // 튜너
@@ -1226,7 +1227,7 @@ await scenario('first-run guide: a fresh install walks through every step and no
   let s = await tour(p); assert.equal(s.key, 'new', '끝내기 전에는 다음 실행에 다시 뜬다')
   assert.notEqual(await themeColor(p), '#181b21', '막이 떠 있는 동안 상태바도 어둡게')
   assert.equal(await p.evaluate(() => document.querySelector('#tour .tour-skip-hint')), null, '「언제든 그만두기」 없이 × 만')
-  assert.equal(s.dots, 3, '세 장 + 끝 장 — 화면을 봐서는 모르는 것만(기준음 · 메트로놈 카드 밀기 · REC)')
+  assert.equal(s.dots, 2, '두 장 + 끝 장 — 화면을 봐서는 모르는 것만(기준음 · 메트로놈 카드 밀기). REC · DRONE 은 처음 쓸 때 그 자리에서')
   // ① 기준음: 쓸 값으로 맞추라고 한다. 밀면 맞춘 값을 말하고, 그 값은 남는다
   assert.equal(s.title, '먼저 기준음을 맞춰요'); assert.equal(s.body, '위아래로 밀어서 사용할 A의 Hz로 바꿔요'); assert.equal(s.soft, true)
   const box = await p.locator('#ref-drum-outer').boundingBox()
@@ -1254,13 +1255,11 @@ await scenario('first-run guide: a fresh install walks through every step and no
   await p.mouse.move(lb.x + lb.width / 2, lb.y + lb.height / 2); await p.mouse.down(); await p.mouse.move(lb.x + lb.width / 2, lb.y + lb.height / 2 - 60, { steps: 8 }); await p.mouse.up(); await sleep(p, 300)
   s = await tour(p); assert.equal(s.title, '이렇게 바꾸면 돼요'); assert.equal(s.body, '다음으로 넘어가면 원래대로 돌아가요')
   assert.notEqual(await p.evaluate(() => document.getElementById('metro-hdr-bpm').textContent), '80')
-  // ③ REC 는 보여 주기만: 밝힌 버튼을 눌러도 녹음되지 않는다. 30일 · 계속 두는 설정까지 말한다
-  await tourNext(p); assert.equal((await tour(p)).title, 'REC'); assert.equal((await tour(p)).body, "누르면 바로 녹음돼요. 30일 동안 보관되고, 설정에서 영구 보관으로 바꿀 수 있어요")
+  // ③ 끝 장: 이제 튜닝으로. 안내에서 바꾼 빠르기는 되돌렸고, 끝 장 뒤의 REC 는 눌러도 녹음되지 않는다(보여 주기만 하는 단계)
+  await tourNext(p); s = await tour(p); assert.equal(s.title, '준비됐어요'); assert.equal(s.body, '이제 A현부터 맞춰 볼까요?')
   assert.equal(await p.evaluate(() => document.getElementById('metro-hdr-bpm').textContent), '80', '안내에서 바꾼 빠르기는 되돌린다')
   const rb = await p.locator('#rec-hdr-btn').boundingBox(); await p.mouse.click(rb.x + rb.width / 2, rb.y + rb.height / 2); await sleep(p, 300)
   assert.equal(await p.evaluate(() => document.getElementById('rec-hdr-btn').classList.contains('rec-on')), false, '안내 중 REC 를 눌러도 녹음되지 않는다')
-  // ④ 끝 장: 이제 튜닝으로
-  await tourNext(p); s = await tour(p); assert.equal(s.title, '준비됐어요'); assert.equal(s.body, '이제 A현부터 맞춰 볼까요?')
   assert.equal(await p.evaluate(() => document.querySelector('#tour .tour-next').textContent), '시작하기')
   await tourNext(p); s = await tour(p); assert.equal(s.on, false); assert.equal(s.key, 'done')
   assert.equal(await themeColor(p), '#181b21', '끝나면 상태바 색이 돌아온다')
@@ -1299,8 +1298,7 @@ await scenario('first-run guide: leaving the metronome step open and playing fol
   await p.click('#metro-play-btn'); await sleep(p, 300); assert.equal(await p.evaluate(() => document.getElementById('metro-play-btn').dataset.glyph), 'stop')
   await tourNext(p); await settled(p)
   assert.deepEqual(await p.evaluate(() => ({ collapsed: document.getElementById('metro-body-wrap').classList.contains('collapsed'), play: document.getElementById('metro-play-hdr-btn').dataset.glyph })), { collapsed: true, play: 'play' })
-  // 이전으로 돌아가도 다시 처음 상태(위로 밀어 보세요)
-  await p.click('#tour .tour-prev'); await sleep(p, 400); assert.equal((await tour(p)).title, '메트로놈을 위로 올려 보세요')
+  assert.equal(await p.evaluate(() => document.querySelector('#tour .tour-prev').hidden), true, '끝 장에는 이전이 없다 — 메트로놈 단계로 돌아가 다시 펼친 채 남을 일이 없다')
 }, { fresh: true, locale: 'ko-KR' })
 // 폰: 메트로놈 단계를 버튼만으로도 한 바퀴 — ∧ 로 펼치고, 헤더 왼쪽 위 '메트로놈만 크게' 로 펼침2, ∨ 두 번으로 접힘. 문구가 그 버튼을 말한다
 await scenario('first-run guide: the metronome step also goes round with buttons only — ∧, the top-left "metronome only" button, then ∨ twice', 'violin_A4.wav', async p => {
@@ -1331,7 +1329,7 @@ await scenario('first-run guide (two panes): the metronome step points at the di
   const pane = () => p.evaluate(() => ({ two: document.getElementById('main-body').classList.contains('two'), full: document.getElementById('metro-card').classList.contains('full'), dial: document.getElementById('dial').getBoundingClientRect().width }))
   const a = await pane(); assert.ok(a.two && a.full && a.dial > 100, '안내 중에도 옆 칸은 메트로놈만 크게 — 다이얼이 보인다 ' + JSON.stringify(a))
   await tourNext(p); assert.notEqual((await tour(p)).title, t.title, '다음 단계로')
-  await tourNext(p); await tourNext(p); assert.equal((await tour(p)).on, false) // REC → 끝 장 → 닫힘
+  await tourNext(p); assert.equal((await tour(p)).on, false) // 끝 장 → 닫힘
   const b = await pane(); assert.ok(b.two && b.full && b.dial > 100, '안내가 끝나도 그대로 ' + JSON.stringify(b))
 }, { fresh: true, locale: 'ko-KR', viewport: { width: 1280, height: 800 } })
 await scenario('first-run guide: turning a tablet to landscape during the metronome step gives the two panes with the dial, and turning back gives the phone card again', 'violin_A4.wav', async p => {
@@ -1342,7 +1340,7 @@ await scenario('first-run guide: turning a tablet to landscape during the metron
   assert.equal((await tour(p)).title, '다이얼을 돌려 보세요')
   await tourNext(p) // 단계를 떠나도 두 칸의 카드는 그대로(세로일 때 잰 모양으로 되돌리지 않는다)
   const a = await pane(); assert.ok(a.two && a.full && !a.collapsed && a.dial > 100, JSON.stringify(a))
-  await tourNext(p); await tourNext(p); assert.equal((await tour(p)).on, false) // 끝 장 → 닫힘
+  await tourNext(p); assert.equal((await tour(p)).on, false) // 끝 장 → 닫힘
   await p.setViewportSize({ width: 800, height: 1280 }); await sleep(p, 1000)
   const b = await pane(); assert.ok(!b.two && !b.full, '세로: 폰 카드로 ' + JSON.stringify(b))
 }, { fresh: true, locale: 'ko-KR', viewport: { width: 800, height: 1280 } })
@@ -1753,6 +1751,8 @@ await scenario('drone: pick → red note and "just" on the tuner, tap stops; DRO
   await p.click('#drone-btn'); await sleep(p, 250)
   assert.deepEqual(await st(), { label: 'DRONE', on: false, pop: false, a: false }, '켜진 채 누르면 끈다 (창을 열지 않는다)')
   assert.equal(await just(), '', '끄면 표시도 사라진다')
+  const ctx = await p.evaluate(() => ['tuner-card', 'metro-card'].map(id => { const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true }); document.getElementById(id).dispatchEvent(e); return e.defaultPrevented }))
+  assert.deepEqual(ctx, [true, true], '카드를 꾹 눌러도 길게 누르기 메뉴(와 그 진동)가 시작되지 않는다')
   await p.click('#drone-btn'); await p.click('#drone-pop .drone-note-btn[data-pc="7"]'); await sleep(p, 250)
   await p.click('#ref-a-btn'); await sleep(p, 200)
   assert.deepEqual(await st(), { label: 'DRONE', on: false, pop: false, a: true }, 'A 듣기를 켜면 드론은 꺼진다')
@@ -2115,7 +2115,9 @@ await scenario('lifecycle: a notice that arrives while hidden is shown on return
   await setVisibility(p, 'visible'); await waitToast(p, '숨김 중 안내')
   await p.click('#rec-hdr-btn'); await waitUntil(p, () => document.getElementById('rec-hdr-btn').classList.contains('rec-on'), 3000, 'recording on')
   await sleep(p, 1200); await p.click('#rec-hdr-btn')
-  await waitToast(p, '녹음 완료 · 눌러서 목록 보기'); assert.equal(await p.evaluate(() => document.querySelectorAll('.rec-item').length), 1)
+  await waitToast(p, REC_SAVED_FIRST); assert.equal(await p.evaluate(() => document.querySelectorAll('.rec-item').length), 1) // 처음 저장할 때 한 번 — 얼마나 남는지 · 바꾸는 곳
+  await p.click('#rec-hdr-btn'); await sleep(p, 1200); await p.click('#rec-hdr-btn')
+  await waitToast(p, '녹음 완료 · 눌러서 목록 보기', 8000) // 둘째부터는 짧게
 })
 await scenario('lifecycle: back after a call stopped the audio while hidden, and it will not resume → the tuner says to tap (it sat silent)', 'violin_A4.wav', async p => {
   await p.goto(URL_); await waitNote(p, t => t.note === '라')
@@ -2134,7 +2136,7 @@ await scenario('rec: the system muting the mic pauses the recording — a blip c
   await p.click('#rec-hdr-btn'); await sleep(p, 2000)
   await mute('mute'); await sleep(p, 400); await mute('unmute'); await sleep(p, 1600)
   assert.equal(await p.evaluate(() => document.getElementById('rec-hdr-btn').classList.contains('rec-on')), true, '짧은 막힘은 녹음을 끝내지 않는다')
-  await p.click('#rec-hdr-btn'); await waitToast(p, '녹음 완료 · 눌러서 목록 보기')
+  await p.click('#rec-hdr-btn'); await waitToast(p, REC_SAVED_FIRST)
   assert.deepEqual(await items(), ['00:04'], '이어 녹음한 막힘은 길이에서 빠진다')
   // 긴 막힘(화면을 끄거나 전화): 숨김 중에 막히고 3 s 뒤 돌아오면 막힌 시점까지 저장하고 끝, 돌아와서 알린다
   await p.click('#rec-hdr-btn'); await sleep(p, 2200)
@@ -2322,7 +2324,7 @@ await scenario('recording: non-iOS keeps webm (Android unchanged) and the extens
 await scenario('editor: after A is set while playing, dragging the knob seeks (A stays; A moves by its label); list playback stops when the editor opens; B text resets; rename is in-app', 'violin_scale_Amaj.wav', async p => {
   p.on('dialog', d => { throw new Error('a browser dialog opened: ' + d.message()) })
   await p.goto(URL_); await waitNote(p, t => t.note !== '--', 6000)
-  await p.click('#rec-hdr-btn'); await sleep(p, 7000); await p.click('#rec-hdr-btn'); await waitToast(p, '녹음 완료 · 눌러서 목록 보기')
+  await p.click('#rec-hdr-btn'); await sleep(p, 7000); await p.click('#rec-hdr-btn'); await waitToast(p, REC_SAVED_FIRST)
   await p.click('#menu-btn'); await sleep(p, 400)
   await p.click('#rec-pb-0'); await sleep(p, 600)
   await p.click('[data-action="edit"][data-idx="0"]')
@@ -2370,7 +2372,7 @@ await scenario('editor: after A is set while playing, dragging the knob seeks (A
 })
 await scenario('playback: the list player keeps going when the audio route is stuck, and a position set before play is where it starts', 'violin_A4.wav', async p => {
   await p.goto(URL_); await waitNote(p, t => t.note === '라')
-  await p.click('#rec-hdr-btn'); await sleep(p, 4000); await p.click('#rec-hdr-btn'); await waitToast(p, '녹음 완료 · 눌러서 목록 보기')
+  await p.click('#rec-hdr-btn'); await sleep(p, 4000); await p.click('#rec-hdr-btn'); await waitToast(p, REC_SAVED_FIRST)
   await p.click('#menu-btn'); await sleep(p, 500)
   const st = () => p.evaluate(() => ({ v: +document.getElementById('rec-seek-0').value, t: document.getElementById('rec-time-0').textContent, g: document.getElementById('rec-pb-0').dataset.glyph }))
   // 1) 컨텍스트를 멈추고 다시 켜지지 않게 → ▶
@@ -2391,7 +2393,7 @@ await scenario('playback: a webm whose media duration is garbage (Android Chrome
   // 안드로이드 크롬이 MediaRecorder webm 의 길이를 엉뚱한 유한값으로 보고하는 것을 흉내 낸다 (실기기: 47 초 → 4500:20 · 8652:07)
   await p.addInitScript(() => { const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'duration'); Object.defineProperty(HTMLMediaElement.prototype, 'duration', { configurable: true, get() { const v = d.get.call(this); return String(this.currentSrc || this.src).startsWith('blob:') ? 270020 : v } }) })
   await p.goto(URL_); await waitNote(p, t => t.note === '라')
-  await p.click('#rec-hdr-btn'); await sleep(p, 3200); await p.click('#rec-hdr-btn'); await waitToast(p, '녹음 완료 · 눌러서 목록 보기')
+  await p.click('#rec-hdr-btn'); await sleep(p, 3200); await p.click('#rec-hdr-btn'); await waitToast(p, REC_SAVED_FIRST)
   await p.click('#menu-btn'); await sleep(p, 300)
   const dur = await p.evaluate(() => document.querySelector('.rec-item-dur').textContent); assert.match(dur, /^00:0[34]$/, '목록의 길이: ' + dur)
   await p.click('#rec-pb-0'); await sleep(p, 800)

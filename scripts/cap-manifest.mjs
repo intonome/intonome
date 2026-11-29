@@ -57,22 +57,31 @@ export function copySplashLogo(res, src) {
 }
 
 /**
- * WebView 가 페이지의 viewport 선언(폭 · 배율)을 따르게 한다 — 큰 화면 맞춤(www/src/platform fitViewport)이 폭을 창보다 좁게 선언해 화면 전체를 키운다.
- * 기본값(false)에서는 배치 폭이 늘 WebView 폭이라 선언이 무시된다. 폰은 선언이 '기기 폭 그대로' 라 켜도 같은 폭이다.
- * Capacitor 템플릿의 빈 MainActivity 만 고친다 — 손으로 고쳐 둔 파일이면 null(건드리지 않는다). 멱등. 순수
+ * MainActivity 의 WebView 설정.
+ * - viewport 선언(폭 · 배율)을 따르게 한다 — 큰 화면 맞춤(www/src/platform fitViewport)이 폭을 창보다 좁게 선언해 화면 전체를 키운다.
+ *   기본값(false)에서는 배치 폭이 늘 WebView 폭이라 선언이 무시된다. 폰은 선언이 '기기 폭 그대로' 라 켜도 같은 폭이다.
+ * - WebView 자체의 촉각 반응을 끈다 — 카드를 꾹 누르면 글자 선택이 없어도 WebView 가 길게 누르기 진동을 냈다.
+ *   앱의 눈금 진동(@capacitor/haptics 의 vibrate)은 진동 장치를 직접 써서 영향이 없다.
+ * Capacitor 템플릿의 빈 MainActivity, 또는 이 함수가 예전에 넣은 onCreate 만 고친다 — 손으로 고쳐 둔 파일이면 null(건드리지 않는다). 멱등. 순수
  */
 export const WIDE_VIEWPORT_CALL = 'getSettings().setUseWideViewPort(true)'
-export function setWideViewport(java) {
-  if (java.includes(WIDE_VIEWPORT_CALL)) return java
-  const re = /(public class MainActivity extends BridgeActivity\s*)\{\s*\}/
-  if (!re.test(java)) return null
-  return java.replace(re, `$1{
+export const NO_HAPTICS_CALL = 'setHapticFeedbackEnabled(false)'
+const WEBVIEW_CALLS = [WIDE_VIEWPORT_CALL, NO_HAPTICS_CALL]
+const callLine = (c) => `        if (getBridge() != null) getBridge().getWebView().${c};`
+export function setWebViewSettings(java) {
+  const missing = WEBVIEW_CALLS.filter(c => !java.includes(c))
+  if (!missing.length) return java
+  const empty = /(public class MainActivity extends BridgeActivity\s*)\{\s*\}/
+  if (empty.test(java)) return java.replace(empty, `$1{
     @Override
     protected void onCreate(android.os.Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getBridge() != null) getBridge().getWebView().${WIDE_VIEWPORT_CALL};
+${WEBVIEW_CALLS.map(callLine).join('\n')}
     }
 }`)
+  const ours = callLine(WIDE_VIEWPORT_CALL) // 2.11.0 ~ 2.11.1 이 넣은 줄 — 그 아래에 빠진 설정을 잇는다
+  if (!java.includes(ours)) return null
+  return java.replace(ours, [ours, ...missing.filter(c => c !== WIDE_VIEWPORT_CALL).map(callLine)].join('\n'))
 }
 
 /** dist 가 GitHub Pages 용 빌드(base=/<레포명>/)인지 — 그대로 APK 에 넣으면 자산 경로가 어긋나 흰 화면이 된다. 레포명을 박지 않는다 */
@@ -120,14 +129,14 @@ export function main(log = console.log) {
     if (st2 !== st) { writeFileSync(styles, st2); log(`styles.xml: 시작 화면 바탕 ${splashColor}${logo ? ' · 고리 + 워드마크' : ''} · 앱 창 바탕 ${backgroundColor}`) } else log('styles.xml 시작 화면 OK')
   }
 
-  // WebView 가 viewport 선언을 따르게 — 큰 화면(폴드 · 태블릿)에서 화면 전체를 키우는 데 쓴다
+  // WebView 설정: viewport 선언을 따르게(큰 화면) · WebView 자체 촉각 반응 끔(길게 누르기 진동)
   const { appId } = JSON.parse(readFileSync(join(ROOT, 'capacitor.config.json'), 'utf8'))
   const activity = join(ROOT, 'android', 'app', 'src', 'main', 'java', ...appId.split('.'), 'MainActivity.java')
   if (existsSync(activity)) {
-    const j = readFileSync(activity, 'utf8'), j2 = setWideViewport(j)
+    const j = readFileSync(activity, 'utf8'), j2 = setWebViewSettings(j)
     // 설정이 빠진 채 빌드되면 안 된다: WebView 는 선언한 폭은 무시하고 배율만 따라, 큰 화면이 커지는 대신 오른쪽이 잘린다
-    if (j2 === null) { console.error('\x1b[31mMainActivity.java 가 템플릿과 달라 WebView 설정을 넣지 못했습니다. onCreate 에 ' + WIDE_VIEWPORT_CALL + ' 를 넣고 다시 실행하세요.\x1b[0m'); process.exit(1) }
-    else if (j2 !== j) { writeFileSync(activity, j2); log('MainActivity.java: WebView 가 viewport 선언을 따른다 (큰 화면 맞춤)') } else log('MainActivity.java WebView 설정 OK')
+    if (j2 === null) { console.error('\x1b[31mMainActivity.java 가 템플릿과 달라 WebView 설정을 넣지 못했습니다. onCreate 에 getBridge().getWebView().' + WIDE_VIEWPORT_CALL + ' 와 .' + NO_HAPTICS_CALL + ' 를 넣고 다시 실행하세요.\x1b[0m'); process.exit(1) }
+    else if (j2 !== j) { writeFileSync(activity, j2); log('MainActivity.java: WebView 가 viewport 선언을 따른다 (큰 화면 맞춤) · 길게 누르기 진동 없음') } else log('MainActivity.java WebView 설정 OK')
   } else if (existsSync(join(ROOT, 'android'))) { console.error('\x1b[31m없음: ' + activity + ' — WebView 설정을 넣을 곳이 없습니다(큰 화면이 잘린다). MainActivity 위치를 확인하세요.\x1b[0m'); process.exit(1) }
 
   // 버전 동기화 — android/ 는 생성물이라 build.gradle 의 versionName/versionCode 가 매번 1.0/1 로 돌아온다

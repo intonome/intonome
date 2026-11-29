@@ -1,16 +1,17 @@
 /**
  * 처음 안내 — 새로 설치한 기기에서 튜너가 켜진 뒤 한 번. 화면을 어둡게 하고 볼 곳만 밝힌다.
- * 세 장 + 끝 장: 화면을 봐서는 모르는 것만 — 쓸 기준음 맞추기, 메트로놈 카드 밀기(그 자리에서 해 보면 설명이 바뀐다), REC(바로 녹음 · 어디에 얼마나 남는지 · 계속 두는 설정).
+ * 두 장 + 끝 장: 화면을 봐서는 모르는 것만 — 쓸 기준음 맞추기, 메트로놈 카드 밀기(그 자리에서 해 보면 설명이 바뀐다).
+ * REC · DRONE 은 처음 쓸 때 그 자리에서 한 번 알린다(녹음은 처음 저장할 때 보관 기간 — main.ts, 드론은 처음 울릴 때 — ui/drone.ts): 앱을 처음 연 순간엔 쓸지 모르는 기능이라 기억에 남지 않는다.
  * 글자가 적힌 버튼(A 듣기 · DRONE · 메뉴 · 설정)과 소리를 내면 바로 보이는 것(음 이름 · 숫자 · 선)은 화면이 이미 말한다.
  * 맞춘 기준음은 남는다(안내가 '맞춰요' 라고 한다). 안내 중에 켠 것·끈 것(메트로놈 소리, 바꾼 빠르기·박자, 펼친 카드)은 그 단계를 떠날 때(앱이 뒤로 갈 때도) 되돌린다 — 안내가 사용자의 설정을 남기지 않는다.
- * 언제든 × · Esc · 안드로이드 뒤로 로 그만두고, 다시 뜨지 않는다(세 장이라 다시 보기는 두지 않는다 — 설정까지 찾아가 다시 볼 사람은 드물다). 레이어는 하나만 두고 자리만 옮긴다(밝은 구멍과 말풍선이 미끄러져 간다).
+ * 언제든 × · Esc · 안드로이드 뒤로 로 그만두고, 다시 뜨지 않는다(두 장이라 다시 보기는 두지 않는다 — 설정까지 찾아가 다시 볼 사람은 드물다). 레이어는 하나만 두고 자리만 옮긴다(밝은 구멍과 말풍선이 미끄러져 간다).
  * 메뉴·설정·드론 창·마이크 안내·편집기가 떠 있는 동안은 숨는다 — 닫히면 그 자리에서 이어진다.
  */
 import { settingsStore, tunerStore, metroStore, refToneStore, droneStore, type Settings } from '../state/index.ts'
 import { q, on } from './dom.ts'
 import { t, type TKey } from '../core/i18n/index.ts'
 import { onLangChange } from './lang.ts'
-import { isTwoPane, setStatusBarTheme, isNative } from '../platform/index.ts'
+import { isTwoPane, setStatusBarTheme } from '../platform/index.ts'
 import { stageOf, type Stage } from '../core/metro/card.ts'
 import { placeBubble } from '../core/tourPlace.ts'
 import { overlayOpen } from './menu.ts'
@@ -75,8 +76,6 @@ const STEPS: Step[] = [
       if (st === 'c') return { title: 'tour.metro', body: 'tour.metroBody', gesture: 'swipeUp', pulseAt: hdr }
       return { title: 'tour.metroMore', body: 'tour.metroMoreBody', gesture: 'swipeUp', pulseAt: hdr }
     } },
-  { key: 'rec', target: () => [q('rec-hdr-btn')], pad: 6, radius: 10,
-    view: () => ({ title: 'tour.rec', body: isNative() ? 'tour.recBodyNative' : 'tour.recBody', gesture: 'none' }) }, // 안드로이드 앱만 숨기면 녹음이 끝난다(백그라운드 마이크가 무음이 된다)
   // 끝 장: 첫 장에서 맞춘 기준음으로 이제 튜닝을 시작하게 — 따로 해 볼 것은 없다
   { key: 'end',
     view: () => ({ title: 'tour.end', body: 'tour.endBody', gesture: 'none' }) },

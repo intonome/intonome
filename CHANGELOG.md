@@ -8,9 +8,13 @@ Drone
 - While the drone sounds, the tuner judges a note against it: thirds and sixths are in tune at their just place (a major third 14 cents and a major sixth 16 cents below equal temperament, a minor third 16 cents and a minor sixth 14 cents above), fourths and fifths at their pure place (2 cents off). Seconds, sevenths and the tritone, which have no beatless place against a drone, keep equal temperament, and so does everything when no drone sounds. While the drone sounds the tuner shows "Just" at its top left (Korean 순정률, Spanish Justa, Japanese 純正律, Chinese 纯律 / 純律), and the screen reader adds "just intonation" to the note it reads. Cost: an equal-tempered third or sixth over the drone, green before, now reads 14–16 cents off
 - The first time a drone note starts, one notice says the note keeps sounding, that thirds and sixths over the drone use just intonation, and that tapping the button with that note's name stops it. It used to appear when the picker first opened, while the button still said DRONE. People who saw the old notice see the new one once
 
+First-run guide and recording
+- The first-run guide shows two cards (A = and the metronome card) and the start card; the REC card is gone. The first recording saved on a device says, in its "Recording saved" notice, that recordings are kept for 30 days and Forever can be chosen in Settings (not shown to anyone who already chose Forever). Cost: the Android app no longer says up front that leaving the app ends a recording; it still says so on return, and the recording is saved up to that point
+
 Look
 - Windows: the tuner's note names and labels in Korean, Japanese and Chinese use the system's modern fonts (Malgun Gothic, Yu Gothic UI or Meiryo, Microsoft YaHei, Microsoft JhengHei) instead of the old fixed-width fallback that looked thin and dated. Android, iPhone and Mac look as before
 - Notices keep at least two words or characters on their last line
+- Android: a long press on the tuner or metronome card no longer buzzes (the web view's own long-press feedback is off; drag ticks are unchanged)
 
 ## [2.11.1] - 2026-11-29
 The line under Keep recordings in Korean Settings now reads as a full sentence. Everything else is tooling: quicker local checks, no CI run for pushes that only change docs, and tidier tools and docs. Otherwise the app works as in 2.11.0.

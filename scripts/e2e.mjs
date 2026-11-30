@@ -1434,18 +1434,44 @@ await scenario('rec: start/stop → list item, persists reload, rename persists,
   await waitToast(p, '어디서나 열 수 있게 WAV로 변환 중…', 500)
   await p.click('[data-action="delete"][data-idx="0"]'); await sleep(p, 5600); assert.equal((await names()).length, 0)
 })
-await scenario('rec: an undo toast swiped sideways goes away without undoing; a short drag does not', 'violin_A4.wav', async p => {
+await scenario('rec: an undo toast swiped sideways slides out without undoing; a short slow drag does not, a quick flick does', 'violin_A4.wav', async p => {
   await p.goto(URL_); await waitNote(p, t => t.note === '라')
-  await p.click('#rec-hdr-btn'); await sleep(p, 1200); await p.click('#rec-hdr-btn'); await sleep(p, 800)
-  await p.click('#menu-btn'); await p.click('[data-action="delete"][data-idx="0"]'); await sleep(p, 300)
+  const recAndDelete = async () => {
+    await p.click('#rec-hdr-btn'); await sleep(p, 1200); await p.click('#rec-hdr-btn'); await sleep(p, 800)
+    await p.click('#menu-btn'); await p.click('[data-action="delete"][data-idx="0"]'); await sleep(p, 300)
+  }
+  await recAndDelete()
   const undo = () => p.evaluate(() => [...document.querySelectorAll('#toast-host .toast.show.actionable')].filter(t => t.textContent.includes('실행 취소')).length)
-  const drag = async dx => { const b = await p.locator('#toast').boundingBox(), y = b.y + b.height / 2, x = b.x + b.width / 2; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 5; i++) await p.mouse.move(x + dx * i / 5, y); await p.mouse.up(); await sleep(p, 350) }
-  await drag(20)
-  assert.equal(await undo(), 1, '조금 끌면 제자리 — 실행 취소는 그대로')
-  assert.equal(await p.evaluate(() => document.querySelectorAll('#rec-list .rec-item').length), 0, '조금 끈 것은 누른 것이 아니다')
-  await drag(90)
+  const items = () => p.evaluate(() => document.querySelectorAll('#rec-list .rec-item').length)
+  // stepMs: 움직임 사이 간격 — 천천히 끌면 튕김(500 px/s)으로 치지 않는다
+  const drag = async (dx, stepMs = 0, settle = 350, steps = 5) => {
+    const b = await p.locator('#toast').boundingBox(), y = b.y + b.height / 2, x = b.x + b.width / 2
+    await p.mouse.move(x, y); await p.mouse.down()
+    for (let i = 1; i <= steps; i++) { await p.mouse.move(x + dx * i / steps, y); if (stepMs) await sleep(p, stepMs) }
+    await p.mouse.up(); if (settle) await sleep(p, settle)
+  }
+  await drag(20, 60)
+  assert.equal(await undo(), 1, '조금 천천히 끌면 제자리 — 실행 취소는 그대로')
+  assert.equal(await items(), 0, '조금 끈 것은 누른 것이 아니다')
+  // 손을 뗀 뒤에도 밀던 방향으로 계속 나간다(2.11.2 까지는 뗀 자리에 0.26 s 멈췄다가 뚝 사라졌다)
+  await sleep(p, 300)
+  const el = await p.evaluateHandle(() => document.getElementById('toast'))
+  await drag(-90, 30, 0)
+  const at = () => el.evaluate(t => ({ x: new DOMMatrix(getComputedStyle(t).transform).m41, o: +getComputedStyle(t).opacity, inDom: t.isConnected }))
+  const a = await at(); await sleep(p, 120); const b2 = await at()
+  assert.ok(b2.x < a.x - 40 && b2.x < -150, `밀던 방향(왼쪽)으로 더 나간다: ${a.x.toFixed(0)} → ${b2.x.toFixed(0)} px`)
+  assert.ok(b2.o < a.o, `옅어진다: ${a.o.toFixed(2)} → ${b2.o.toFixed(2)}`)
+  await sleep(p, 300)
+  assert.equal((await at()).inDom, false, '다 나간 뒤 지워진다')
   assert.equal(await undo(), 0, '옆으로 밀면 사라진다')
-  assert.equal(await p.evaluate(() => document.querySelectorAll('#rec-list .rec-item').length), 0, '민 것은 실행 취소가 아니다')
+  assert.equal(await items(), 0, '민 것은 실행 취소가 아니다')
+  // 짧게(30 px) 빠르게 튕기면 치운다 — 거리 48 px 에 못 미쳐도
+  await sleep(p, 300); await p.click('.menu-close-btn'); await sleep(p, 300)
+  await recAndDelete()
+  assert.equal(await undo(), 1)
+  await drag(30, 0, 350, 2) // 움직임 두 번 — 헤드리스의 마우스 이동은 한 번에 15 ms 쯤 걸려 다섯 번이면 손가락 튕김보다 느리다
+  assert.equal(await undo(), 0, '짧게 빠르게 튕기면 사라진다')
+  assert.equal(await items(), 0, '튕긴 것도 실행 취소가 아니다')
 })
 await scenario('rec: two deletes in a row → each undo toast stays alive', 'violin_A4.wav', async p => {
   await p.goto(URL_); await waitNote(p, t => t.note === '라')

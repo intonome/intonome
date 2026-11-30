@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest'
-import { evictIndex, holdNotice, toastMs } from './toast.ts'
+import { evictIndex, holdNotice, releaseVelocity, shouldSwipeAway, toastMs } from './toast.ts'
 
 describe('holdNotice — notices that arrive while the app is hidden', () => {
   test('kept in order, shown on return', () => {
@@ -37,5 +37,25 @@ describe('toastMs — on screen as long as it takes to read', () => {
   test('a notice with an action leaves 3.5 to 6 s to reach it — an undo is not held for long', () => {
     expect(toastMs('삭제됨 · 실행 취소', true)).toBe(3500)
     expect(toastMs('가'.repeat(200), true)).toBe(6000)
+  })
+})
+
+describe('swipe to dismiss — distance or a quick flick', () => {
+  test('release velocity counts only the last 100 ms', () => {
+    expect(releaseVelocity([{ t: 0, x: 0 }, { t: 400, x: 10 }, { t: 450, x: 20 }, { t: 500, x: 60 }])).toBeCloseTo(0.5)
+    expect(releaseVelocity([{ t: 0, x: 0 }])).toBe(0)
+    expect(releaseVelocity([])).toBe(0)
+  })
+  test('pushed far enough goes, however slowly', () => {
+    expect(shouldSwipeAway(48, 0)).toBe(true); expect(shouldSwipeAway(-48, 0)).toBe(true)
+    expect(shouldSwipeAway(47, 0)).toBe(false)
+  })
+  test('a quick flick goes even when short', () => {
+    expect(shouldSwipeAway(30, 0.8)).toBe(true); expect(shouldSwipeAway(-30, -0.8)).toBe(true)
+  })
+  test('a flick back the other way, a tiny one or a slow one stays', () => {
+    expect(shouldSwipeAway(30, -0.8)).toBe(false)
+    expect(shouldSwipeAway(10, 2)).toBe(false)
+    expect(shouldSwipeAway(30, 0.3)).toBe(false)
   })
 })

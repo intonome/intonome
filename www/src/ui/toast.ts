@@ -62,24 +62,45 @@ export function toastMs(msg: string, actionable: boolean): number {
 
 /** 옆으로 이만큼 밀면 치운다(누른 것으로 치지 않는다) */
 const SWIPE_PX = 48
+/** 짧게 튕겨도 치운다 — 손을 떼기 직전 FLING_WINDOW_MS 동안 이 속도(px/ms = 500 px/s) 이상, 같은 방향으로 FLING_MIN_PX 이상 */
+const FLING_PX_MS = 0.5, FLING_MIN_PX = 16, FLING_WINDOW_MS = 100
+/** 손을 뗀 속도 — 마지막 점과 FLING_WINDOW_MS 안의 가장 이른 점 사이. 점이 하나뿐이면 0. 순수 */
+export function releaseVelocity(pts: readonly { t: number; x: number }[]): number {
+  const last = pts[pts.length - 1]
+  if (!last) return 0
+  const first = pts.find(p => last.t - p.t <= FLING_WINDOW_MS)!
+  return last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0
+}
+/** 손을 뗄 때 치울지 — 충분히 밀었거나, 민 방향으로 빠르게 튕겼으면. 순수 */
+export function shouldSwipeAway(dx: number, v: number): boolean {
+  return Math.abs(dx) >= SWIPE_PX || (Math.abs(dx) >= FLING_MIN_PX && Math.abs(v) >= FLING_PX_MS && Math.sign(v) === Math.sign(dx))
+}
 /**
  * 누를 수 있는 안내는 옆으로 밀어 치운다 — 누르면 실행 취소라 '그냥 닫기' 가 따로 있어야 한다(안드로이드 스낵바와 같은 손짓).
- * 덜 밀면 제자리로. 민 뒤 손을 떼며 오는 click 은 삼킨다
+ * 치우면 손을 뗀 자리에서 밀던 방향으로 화면 밖까지 미끄러져 나간다(2.11.2 까지는 끌던 인라인 값이 .toast 의 사라짐 전환을 덮어
+ * 뗀 자리에 흐린 채 0.26 s 멈췄다가 뚝 사라졌다). 덜 밀면 제자리로. 민 뒤 손을 떼며 오는 click 은 삼킨다
  */
 function swipeAway(el: HTMLElement, away: () => void): void {
-  let x0: number | null = null, dx = 0, swiped = false
+  let x0: number | null = null, dx = 0, swiped = false, pts: { t: number; x: number }[] = []
   el.style.touchAction = 'pan-y' // 가로 끌기는 여기서, 세로 스크롤은 브라우저가
-  el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; swiped = false })
+  el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; swiped = false; pts = [{ t: e.timeStamp, x: e.clientX }] })
   el.addEventListener('pointermove', e => {
     if (x0 === null) return
     dx = e.clientX - x0
+    pts.push({ t: e.timeStamp, x: e.clientX }); if (pts.length > 32) pts.shift()
     if (Math.abs(dx) > 8) { swiped = true; el.style.transition = 'none'; el.style.transform = `translateX(${dx}px)`; el.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 160)) }
   })
-  const end = (): void => {
+  const end = (e: PointerEvent): void => {
     if (x0 === null) return
-    x0 = null; el.style.transition = ''
-    if (Math.abs(dx) >= SWIPE_PX) away()
-    else { el.style.transform = ''; el.style.opacity = '' }
+    x0 = null
+    // pointercancel(브라우저가 세로 스크롤로 가져감)은 튕김으로 치지 않는다 — 거리만
+    const v = e.type === 'pointerup' ? releaseVelocity([...pts, { t: e.timeStamp, x: e.clientX }]) : 0
+    if (swiped && shouldSwipeAway(dx, v)) {
+      // 지금 자리(끌던 인라인 값)에서 밀던 방향으로 화면 폭만큼 — 끝으로 갈수록 느리게. 동작 줄이기에서는 style.css 가 전환을 꺼 바로 사라진다
+      el.style.transition = `transform ${FADE_MS - 40}ms ease-out, opacity ${FADE_MS - 40}ms ease-out`
+      el.style.transform = `translateX(${Math.sign(dx) * window.innerWidth}px)`; el.style.opacity = '0'
+      away()
+    } else { el.style.transition = ''; el.style.transform = ''; el.style.opacity = '' }
   }
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end)
   el.addEventListener('click', e => { if (swiped) { e.stopImmediatePropagation(); swiped = false } }, true)

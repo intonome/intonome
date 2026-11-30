@@ -16,6 +16,9 @@ Wording
 
 - English, Spanish, Japanese and Chinese wording reviewed against the Korean, line by line, by one native-speaker review per language and then a Korean-bilingual check of every change (anything not clearly better was left as it was). What changed: the Keep recordings line and the first saved recording say plainly that recordings are deleted after 30 days, in every language; a setting's explanation no longer repeats the setting's name (Note names, Haptic feedback in Spanish); the same word no longer appears twice in a notice; sentences that read as an order to the player now say what the app does (Spanish guide cards, the drone line); Spanish calls the drone «bordón» everywhere, including the store listing, instead of «nota pedal», which names a harmonic pedal point; Traditional Chinese uses Taiwan wording (中斷, 準備好了, 經過時間, 保持螢幕開啟) instead of mainland words; the screen-reader labels for the tempo buttons and the A/B nudges say which way they move
 
+Notices
+- A notice swiped away (Undo, Tap to see it) slides on out the way it was pushed and fades, instead of stopping faded where the finger let go and vanishing a quarter of a second later. A quick short flick now also clears it, as on Android; a short slow drag still slides back
+
 Settings
 - Korean: the line under Keep recordings no longer starts with the word of its title ("30일이 지나면 자동으로 지울지 정해요"); it still holds whichever option is picked
 
@@ -38,6 +41,9 @@ Look
 
 ## [2.11.1] - 2026-11-29
 The line under Keep recordings in Korean Settings now reads as a full sentence. Everything else is tooling: quicker local checks, no CI run for pushes that only change docs, and tidier tools and docs. Otherwise the app works as in 2.11.0.
+
+Notices
+- A notice swiped away (Undo, Tap to see it) slides on out the way it was pushed and fades, instead of stopping faded where the finger let go and vanishing a quarter of a second later. A quick short flick now also clears it, as on Android; a short slow drag still slides back
 
 Settings
 - Korean: the line under Keep recordings is a full sentence that holds whichever option is picked ("녹음을 30일 뒤 자동으로 지울지 정해요"). It used to end on the option name '영구' alone

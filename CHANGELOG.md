@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [2.11.3] - 2026-12-02
+On an iPad the tuner hears about 12 dB further, so each microphone setting hears about what it does on a phone. A notice swiped away slides on out instead of stopping and vanishing, and a quick short flick also clears it. Notices that run to two lines read from the left. Wording in all six languages was reviewed against the Korean; Spanish calls the drone «bordón». Otherwise the app works as in 2.11.2.
+
 Tuner
 - iPad: the microphone setting hears about 12 dB further. With the system's voice processing off, which the tuner needs to hear sustained notes as they are, an iPad's raw input is far quieter than a phone's: on an iPad 11 Pro, High heard about what Low hears on a phone. Each of Low, Normal and High is now 12 dB more sensitive on an iPad, so each step hears about what it hears on a phone (2 dB less, to stay on the safe side). Settings show the same steps, and phones, Android and recordings are unchanged
 
